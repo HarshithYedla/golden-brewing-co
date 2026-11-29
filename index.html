@@ -108,6 +108,8 @@
 
     .header-cart:hover, .primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
     .cart-count { display: grid; min-width: 22px; height: 22px; padding: 0 5px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 12px; }
+    .member-button { min-height: 42px; padding: 0 15px; border: 1px solid #dfe4dc; border-radius: 999px; background: transparent; color: var(--green); cursor: pointer; font-size: 13px; font-weight: 650; }
+    .member-button:hover { border-color: var(--green); background: #f2f5ee; }
 
     .page-shell { width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 28px 0 54px; }
     .hero {
@@ -191,6 +193,13 @@
     .loyalty-icon { flex: 0 0 auto; font-size: 21px; }
     .loyalty-note strong { display: block; margin-bottom: 2px; font-size: 12px; }
     .loyalty-note span { display: block; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
+    .member-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 15px 22px 0; padding: 13px; border: 1px solid #e8e9de; border-radius: 12px; background: #fbfbf6; }
+    .member-copy { display: flex; min-width: 0; align-items: center; gap: 10px; }
+    .member-copy .loyalty-icon { font-size: 19px; }
+    .member-copy strong { display: block; font-size: 12px; }
+    .member-copy span { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 11px; line-height: 1.4; }
+    .member-action { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #cbd9cc; border-radius: 999px; background: white; color: var(--green); cursor: pointer; font-size: 11px; font-weight: 700; }
+    .member-action:hover { border-color: var(--green); background: var(--mint); }
 
     .site-footer { display: flex; justify-content: space-between; gap: 14px; width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 20px 0 25px; border-top: 1px solid #e6e5db; color: var(--ink-soft); font-size: 11px; }
     .site-footer strong { color: var(--ink); font-weight: 650; }
@@ -241,6 +250,7 @@
       .brand-caption { font-size: 9px; }
       .header-meta { gap: 10px; }
       .store-status { display: none; }
+      .member-button { min-height: 38px; padding: 0 9px; font-size: 11px; }
       .header-cart { min-height: 40px; padding: 0 12px; font-size: 13px; }
       .page-shell { width: calc(100% - 32px); padding: 17px 0 35px; }
       .hero { min-height: 195px; padding: 28px 24px; border-radius: 17px; background-position: center, 60% center, center; }
@@ -273,6 +283,7 @@
       .brand-name { font-size: 14px; }
       .brand { gap: 8px; }
       .header-cart { gap: 6px; padding: 0 10px; font-size: 12px; }
+      .member-button { padding: 0 7px; font-size: 10px; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .product-description { font-size: 10px; }
     }
@@ -293,6 +304,7 @@
     </a>
     <div class="header-meta">
       <div class="store-status"><span class="status-dot"></span><span>Available for pickup · <span class="pickup-label">Visakhapatnam</span></span></div>
+      <button class="member-button" type="button" id="memberButton">🌊 <span id="memberButtonLabel">Beach Points</span></button>
       <button class="header-cart" type="button" id="headerCart" aria-label="View your order">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/></svg>
         <span>My order</span><span class="cart-count" id="headerCount">0</span>
@@ -309,6 +321,7 @@
 
   <dialog id="customDialog" aria-labelledby="customTitle"></dialog>
   <dialog id="checkoutDialog" aria-labelledby="checkoutTitle"></dialog>
+  <dialog id="memberDialog" aria-labelledby="memberTitle"></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -327,20 +340,35 @@
     const categories = ['All', 'Signature', 'Coffee', 'Cold drinks', 'Bakery'];
     const cart = [];
     const money = amount => '₹' + amount.toLocaleString('en-IN');
+    const GST_RATE = 0.05;
+    const POINTS_PER_HUNDRED = 5;
+    const MAX_REDEMPTION_RATE = 0.25;
     let activeCategory = 'All';
     let searchQuery = '';
     let selectedProduct = null;
     let selectedSize = 'Regular';
     let selectedMilk = 'Dairy';
+    let memberPhone = '';
+    let points = 0;
+    let redeem = 0;
     let nextOrderNumber = 1001;
     let toastTimer;
 
     const app = document.querySelector('#app');
     const customDialog = document.querySelector('#customDialog');
     const checkoutDialog = document.querySelector('#checkoutDialog');
+    const memberDialog = document.querySelector('#memberDialog');
     const subtotal = () => cart.reduce((total, item) => total + item.price * item.quantity, 0);
     const itemCount = () => cart.reduce((total, item) => total + item.quantity, 0);
     const isBakery = product => product.category === 'Bakery';
+    const maxRedeem = () => memberPhone ? Math.min(points, Math.floor(subtotal() * MAX_REDEMPTION_RATE)) : 0;
+
+    function calculateTotals(discount = 0) {
+      const appliedDiscount = Math.min(Math.max(0, discount), maxRedeem());
+      const taxableSubtotal = subtotal() - appliedDiscount;
+      const gst = Math.round(taxableSubtotal * GST_RATE);
+      return { subtotal: subtotal(), discount: appliedDiscount, taxableSubtotal, gst, total: taxableSubtotal + gst };
+    }
 
     function render() {
       app.innerHTML = `
@@ -379,14 +407,15 @@
               <div class="cart-items" id="cartItems"></div>
               <div class="order-summary">
                 <p class="summary-line"><span>Subtotal</span><span id="subtotalValue">${money(0)}</span></p>
-                <p class="summary-line"><span>Taxes</span><span>Calculated at store</span></p>
+                <p class="summary-line"><span>GST (5%)</span><span id="gstValue">${money(0)}</span></p>
                 <p class="summary-line summary-total"><span>Estimated total</span><span id="totalValue">${money(0)}</span></p>
                 <button class="primary-button" id="checkoutButton" type="button" disabled>
                   Continue to checkout
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
               </div>
-              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Good things add up.</strong><span>Beach Club rewards are coming soon.</span></div></div>
+              <div id="memberPanel"></div>
+              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Good things add up.</strong><span>Earn ${POINTS_PER_HUNDRED} Beach Points for every ₹100 spent. Sign in to collect or redeem.</span></div></div>
             </aside>
           </div>
         </div>`;
@@ -441,11 +470,23 @@
           <div class="empty-cart"><div><span class="empty-cart-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/></svg></span><strong>It's a little quiet in here.</strong><span>Add something delicious to get started.</span></div></div>`;
 
       const count = itemCount();
+      const totals = calculateTotals();
       document.querySelector('#headerCount').textContent = count;
       document.querySelector('#panelCount').textContent = count;
-      document.querySelector('#subtotalValue').textContent = money(subtotal());
-      document.querySelector('#totalValue').textContent = money(subtotal());
+      document.querySelector('#memberButtonLabel').textContent = memberPhone ? `${points} pts` : 'Beach Points';
+      document.querySelector('#subtotalValue').textContent = money(totals.subtotal);
+      document.querySelector('#gstValue').textContent = money(totals.gst);
+      document.querySelector('#totalValue').textContent = money(totals.total);
       document.querySelector('#checkoutButton').disabled = count === 0;
+      document.querySelector('#memberPanel').innerHTML = memberPhone ? `
+        <div class="member-panel">
+          <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Beach Club · ${points} points</strong><span>Member · ••••••${escapeHtml(memberPhone.slice(-4))}</span></div></div>
+          <button class="member-action" type="button" id="memberAction">Account</button>
+        </div>` : `
+        <div class="member-panel">
+          <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Beach Club rewards</strong><span>Sign in with your mobile number to earn and redeem.</span></div></div>
+          <button class="member-action" type="button" id="memberAction">Sign in</button>
+        </div>`;
     }
 
     function openCustomization(id) {
@@ -507,25 +548,47 @@
 
     function openCheckout() {
       if (!cart.length) return;
+      redeem = Math.min(redeem, maxRedeem());
+      renderCheckout();
+      checkoutDialog.showModal();
+    }
+
+    function renderCheckout(name = '') {
+      const totals = calculateTotals(redeem);
       checkoutDialog.innerHTML = `
         <div class="dialog-content">
           <div class="dialog-top"><div><h2 id="checkoutTitle">One last look</h2><p class="dialog-subtitle">Pickup from Golden Brewing Co.</p></div><button class="dialog-close" type="button" data-close="checkout" aria-label="Close checkout">×</button></div>
           <ul class="checkout-items">${cart.map(item => `<li><div>${escapeHtml(item.name)} × ${item.quantity}<br><span>${escapeHtml(item.options)}</span></div><strong>${money(item.price * item.quantity)}</strong></li>`).join('')}</ul>
-          <p class="summary-line"><span>Subtotal</span><strong>${money(subtotal())}</strong></p>
-          <p class="summary-line"><span>Taxes</span><span>Calculated at store</span></p>
-          <div class="dialog-total"><span>Estimated total</span><span>${money(subtotal())}</span></div>
+          ${memberPhone ? `
+            <label class="field-label" for="redeemCheckbox" style="display:flex;align-items:center;gap:9px">
+              <input id="redeemCheckbox" type="checkbox" ${redeem > 0 ? 'checked' : ''} ${maxRedeem() === 0 ? 'disabled' : ''}>
+              Use up to ${maxRedeem()} Beach Points (${money(maxRedeem())}) · ${points} available
+            </label>` : `
+            <div class="member-panel" style="margin:15px 0">
+              <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Earn Beach Points on this order</strong><span>Sign in with your mobile number to collect rewards.</span></div></div>
+              <button class="member-action" type="button" id="checkoutMember">Sign in</button>
+            </div>`}
+          <p class="summary-line"><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></p>
+          ${totals.discount ? `<p class="summary-line"><span>Beach Points discount</span><span>−${money(totals.discount)}</span></p><p class="summary-line"><span>Taxable amount</span><span>${money(totals.taxableSubtotal)}</span></p>` : ''}
+          <p class="summary-line"><span>GST (5%)</span><span>${money(totals.gst)}</span></p>
+          <div class="dialog-total"><span>Estimated total</span><span>${money(totals.total)}</span></div>
+          ${memberPhone ? `<p class="summary-line"><span>Points earned on this order</span><span>+${Math.floor(totals.taxableSubtotal / 100) * POINTS_PER_HUNDRED}</span></p>` : ''}
           <label class="field-label" for="nameInput">Name for your order <span style="font-weight:400;color:var(--ink-soft)">(optional)</span></label>
-          <input class="text-input" id="nameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="What should we call out?">
-          <button class="primary-button" type="button" id="placeOrder" style="margin-top:19px">Place demo order · ${money(subtotal())}</button>
-          <p class="demo-notice">This is a website preview. No payment is taken and this order will not be sent to a real café.</p>
+          <input class="text-input" id="nameInput" type="text" maxlength="40" autocomplete="given-name" placeholder="What should we call out?" value="${escapeHtml(name)}">
+          <button class="primary-button" type="button" id="placeOrder" style="margin-top:19px">Place demo order · ${money(totals.total)}</button>
+          <p class="demo-notice">GST is shown at 5% for this demo; confirm your applicable tax setup before issuing real invoices. No payment is taken and this order will not be sent to a real café.</p>
         </div>`;
-      checkoutDialog.showModal();
     }
 
     function placeOrder() {
       const name = document.querySelector('#nameInput').value.trim();
+      const totals = calculateTotals(redeem);
+      const earned = memberPhone ? Math.floor(totals.taxableSubtotal / 100) * POINTS_PER_HUNDRED : 0;
       const orderNumber = nextOrderNumber++;
-      const orderTotal = subtotal();
+      if (memberPhone) points = points - totals.discount + earned;
+      const orderTotal = totals.total;
+      const orderGst = totals.gst;
+      redeem = 0;
       checkoutDialog.innerHTML = `
         <div class="dialog-content success-content">
           <span class="success-mark" aria-hidden="true">✓</span>
@@ -533,11 +596,44 @@
           <p>Your demo order has been added to this preview.</p>
           <div class="order-number">#${orderNumber}</div>
           <p>Estimated total · <strong>${money(orderTotal)}</strong></p>
+          <p>Includes GST (5%) · ${money(orderGst)}</p>
+          ${memberPhone ? `<p>Beach Points earned · <strong>${earned}</strong><br>New balance · <strong>${points}</strong></p>` : ''}
           <p class="demo-notice">Nothing was charged or sent to the café. Connect a real ordering service to accept live orders.</p>
           <button class="primary-button" type="button" id="newOrder" style="margin-top:18px">Back to the menu</button>
         </div>`;
       cart.length = 0;
       renderCart();
+      document.querySelector('#newOrder').focus();
+    }
+
+    function openMemberDialog() {
+      memberDialog.innerHTML = `
+        <div class="dialog-content">
+          <div class="dialog-top"><div><h2 id="memberTitle">${memberPhone ? 'Your Beach Club' : 'Join the Beach Club'}</h2><p class="dialog-subtitle">${memberPhone ? `You have ${points} points available.` : 'Earn 5 points for every ₹100 spent.'}</p></div><button class="dialog-close" type="button" data-close="member" aria-label="Close Beach Club sign in">×</button></div>
+          <form id="memberForm">
+            <label class="field-label" for="memberPhoneInput">Indian mobile number</label>
+            <input class="text-input" id="memberPhoneInput" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number" value="${escapeHtml(memberPhone)}">
+            <p id="memberError" role="alert" style="min-height:20px;margin:6px 0;color:#a33b2f;font-size:12px"></p>
+            <button class="primary-button" type="submit">${memberPhone ? 'Update mobile number' : 'Continue with mobile number'}</button>
+          </form>
+          <p class="demo-notice">Demo sign-in only. No OTP is sent and no real customer account is looked up. A sample balance of 25 points is shown for this preview.</p>
+        </div>`;
+      memberDialog.showModal();
+      document.querySelector('#memberPhoneInput').focus();
+    }
+
+    function signInMember(phone) {
+      const previousPhone = memberPhone;
+      memberPhone = phone;
+      if (previousPhone !== phone) points = 25;
+      redeem = Math.min(redeem, maxRedeem());
+      memberDialog.close();
+      renderCart();
+      if (checkoutDialog.open) {
+        const name = document.querySelector('#nameInput')?.value || '';
+        renderCheckout(name);
+      }
+      showToast(`Beach Club ready · ${points} points`);
       document.querySelector('#newOrder').focus();
     }
 
@@ -559,6 +655,7 @@
       } else if (target.dataset.add) openCustomization(target.dataset.add);
       else if (target.dataset.change !== undefined) changeQuantity(Number(target.dataset.change), Number(target.dataset.delta));
       else if (target.id === 'checkoutButton') openCheckout();
+      else if (target.id === 'memberAction' || target.id === 'memberButton' || target.id === 'checkoutMember') openMemberDialog();
     });
 
     customDialog.addEventListener('click', event => {
@@ -590,6 +687,29 @@
       }
     });
 
+    checkoutDialog.addEventListener('change', event => {
+      if (event.target.id === 'redeemCheckbox') {
+        const name = document.querySelector('#nameInput').value;
+        redeem = event.target.checked ? maxRedeem() : 0;
+        renderCheckout(name);
+      }
+    });
+
+    memberDialog.addEventListener('click', event => {
+      if (event.target.closest('[data-close="member"]')) memberDialog.close();
+    });
+
+    memberDialog.addEventListener('submit', event => {
+      if (event.target.id !== 'memberForm') return;
+      event.preventDefault();
+      const phone = document.querySelector('#memberPhoneInput').value.replace(/\D/g, '');
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        document.querySelector('#memberError').textContent = 'Enter a valid 10-digit Indian mobile number.';
+        return;
+      }
+      signInMember(phone);
+    });
+
     document.addEventListener('input', event => {
       if (event.target.id === 'searchInput') {
         searchQuery = event.target.value;
@@ -601,6 +721,8 @@
       document.querySelector('#orderPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
       document.querySelector('#cartTitle').focus({ preventScroll: true });
     });
+
+    document.querySelector('#memberButton').addEventListener('click', openMemberDialog);
 
     render();
   </script>
