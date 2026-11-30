@@ -210,24 +210,43 @@
     .loyalty-icon { flex: 0 0 auto; font-size: 21px; }
     .loyalty-note strong { display: block; margin-bottom: 2px; font-size: 12px; }
     .loyalty-note span { display: block; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
-    .member-panel { margin: 15px 22px 0; padding: 16px; overflow: hidden; border: 1px solid #70502d; border-radius: 15px; background: radial-gradient(ellipse at 92% 8%, rgba(201,151,63,.2), transparent 42%), linear-gradient(145deg,#211813,#382519 70%,#49321c); color: #fffbf4; box-shadow: 0 9px 22px rgba(37,23,13,.12); }
+    .member-panel { position: relative; isolation: isolate; margin: 15px 22px 0; padding: 17px; overflow: hidden; border: 1px solid rgba(233,195,119,.52); border-radius: 18px; background: radial-gradient(ellipse at 100% 0%, rgba(204,157,72,.25), transparent 43%), linear-gradient(145deg,#211813 0%,#332116 60%,#49321c 100%); color: #fffbf4; box-shadow: 0 12px 28px rgba(37,23,13,.17); }
+    .member-panel::after { position: absolute; z-index: -1; top: -54px; right: -58px; width: 170px; height: 170px; border: 1px solid rgba(231,195,127,.12); border-radius: 50%; box-shadow: 0 0 0 12px rgba(231,195,127,.035),0 0 0 28px rgba(231,195,127,.025); content: ""; pointer-events: none; }
     .member-card-heading { display: flex; align-items: center; gap: 10px; }
-    .member-emblem { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(231,195,127,.56); border-radius: 50%; color: #f0cb80; font-size: 19px; }
+    .member-card-brandline { display: flex; min-width: 0; flex: 1 1 auto; align-items: center; gap: 10px; }
+    .member-emblem { display: grid; width: 37px; height: 37px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(231,195,127,.65); border-radius: 50%; background: rgba(226,189,115,.1); color: #f0cb80; font-size: 19px; }
     .member-card-brand { display: block; color: #e6c27f; font-size: 8px; font-weight: 750; letter-spacing: .16em; }
-    .member-card-title { display: block; margin-top: 1px; font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.15; }
-    .member-card-edit { margin-left: auto; padding: 6px 9px; border: 1px solid rgba(231,195,127,.42); border-radius: 999px; background: transparent; color: #f4dfb6; cursor: pointer; font-size: 10px; font-weight: 650; }
+    .member-card-title { display: block; margin-top: 2px; font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.1; }
+    .member-card-stamp { margin-left: auto; padding: 5px 7px; border: 1px solid rgba(231,195,127,.32); border-radius: 999px; color: #e6c27f; font-size: 7px; font-weight: 750; letter-spacing: .12em; white-space: nowrap; }
+    .member-card-edit { margin-left: auto; padding: 6px 9px; border: 1px solid rgba(231,195,127,.42); border-radius: 999px; background: rgba(255,255,255,.035); color: #f4dfb6; cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
     .member-card-edit:hover { background: rgba(231,195,127,.12); }
-    .member-card-copy { margin: 14px 0 12px; color: #e0d4c3; font-size: 11px; line-height: 1.55; }
-    .member-card-join { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 11px; border-top: 1px solid rgba(231,195,127,.2); }
-    .member-card-join span { color: #e0d4c3; font-size: 10px; }
-    .member-action { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #e2bd73; border-radius: 999px; background: #e2bd73; color: #241a12; cursor: pointer; font-size: 10px; font-weight: 750; }
+    .member-panel-member .member-card-brandline { gap: 8px; }
+    .member-panel-member .member-emblem { width: 32px; height: 32px; font-size: 16px; }
+    .member-panel-member .member-card-brand { font-size: 7px; letter-spacing: .1em; }
+    .member-panel-member .member-card-title { font-size: 15px; }
+    .member-card-invite { margin: 17px 0 14px; }
+    .member-card-kicker { margin: 0 0 5px; color: #e6c27f; font-size: 8px; font-weight: 750; letter-spacing: .17em; }
+    .member-card-promise { display: block; max-width: 230px; color: #fff8eb; font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 500; line-height: 1.2; }
+    .member-card-copy { margin: 6px 0 0; color: #d7c6ad; font-size: 10px; line-height: 1.5; }
+    .member-card-perks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 13px 0; }
+    .member-card-perk { padding: 9px 8px; border: 1px solid rgba(231,195,127,.2); border-radius: 10px; background: rgba(255,255,255,.035); }
+    .member-card-perk strong { display: block; color: #f1cf8c; font-family: Georgia, "Times New Roman", serif; font-size: 16px; font-weight: 500; }
+    .member-card-perk span { display: block; margin-top: 3px; color: #dfd1bd; font-size: 8px; line-height: 1.35; }
+    .member-card-join { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding-top: 11px; border-top: 1px solid rgba(231,195,127,.2); }
+    .member-card-join span { color: #e0d4c3; font-size: 9px; line-height: 1.4; }
+    .member-action { display: inline-flex; min-height: 33px; flex: 0 0 auto; align-items: center; gap: 6px; padding: 0 11px; border: 1px solid #e2bd73; border-radius: 999px; background: #e2bd73; color: #241a12; cursor: pointer; font-size: 9px; font-weight: 750; }
     .member-action:hover { border-color: #f0d496; background: #f0d496; }
-    .member-points-row { display: flex; align-items: baseline; gap: 7px; margin: 12px 0 5px; }
-    .member-points-number { color: #f1cf8c; font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
-    .member-points-label { color: #e9dbc6; font-size: 11px; font-weight: 650; }
-    .member-card-value { margin: 0; color: #e9dbc6; font-size: 10px; }
-    .member-card-value strong { color: #f2d394; font-weight: 700; }
-    .member-card-earn { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(231,195,127,.2); color: #e0d4c3; font-size: 10px; line-height: 1.5; }
+    .member-action svg { width: 12px; height: 12px; }
+    .member-balance { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin: 19px 0 12px; }
+    .member-balance-label { display: block; margin-bottom: 5px; color: #d7c6ad; font-size: 8px; font-weight: 700; letter-spacing: .13em; }
+    .member-points-row { display: flex; align-items: baseline; gap: 6px; }
+    .member-points-number { color: #f1cf8c; font-family: Georgia, "Times New Roman", serif; font-size: 40px; line-height: .95; }
+    .member-points-label { color: #e9dbc6; font-size: 9px; font-weight: 700; letter-spacing: .06em; }
+    .member-card-value { min-width: 95px; padding: 8px 9px; border: 1px solid rgba(231,195,127,.35); border-radius: 11px; background: rgba(255,255,255,.045); text-align: right; }
+    .member-card-value span { display: block; color: #d7c6ad; font-size: 7px; font-weight: 700; letter-spacing: .1em; }
+    .member-card-value strong { display: block; margin-top: 2px; color: #f2d394; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
+    .member-card-earn { margin: 0; padding-top: 10px; border-top: 1px solid rgba(231,195,127,.2); color: #e0d4c3; font-size: 9px; line-height: 1.5; }
+    .member-card-earn strong { color: #f2d394; font-weight: 700; }
     .checkout-member-card > .member-panel { margin: 12px 0; }
     .redeem-control { display: flex; align-items: center; gap: 10px; margin: 12px 0 17px; padding: 11px 12px; border: 1px solid #e6d9c2; border-radius: 11px; background: #f7f0e5; cursor: pointer; }
     .redeem-control input { width: 17px; height: 17px; flex: 0 0 auto; accent-color: #593820; }
@@ -591,7 +610,7 @@
                 </button>
               </div>
               <div id="memberPanel"></div>
-              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">✦</span><div><strong>Good things add up.</strong><span>Earn ${POINTS_PER_HUNDRED} Beach Points for every ₹100 spent. Sign in to collect or redeem.</span></div></div>
+              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">✦</span><div><strong>A little preview of the perks.</strong><span>Beach Points are a demo here and reset when this page is refreshed.</span></div></div>
             </aside>
           </div>
         </div>`;
@@ -850,30 +869,49 @@
     function renderBeachClubCard(actionId) {
       if (!memberPhone) {
         return `
-          <div class="member-panel">
+          <section class="member-panel" aria-label="Beach Club rewards">
             <div class="member-card-heading">
-              <span class="member-emblem" aria-hidden="true">✦</span>
-              <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+              <div class="member-card-brandline">
+                <span class="member-emblem" aria-hidden="true">✦</span>
+                <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+              </div>
             </div>
-            <p class="member-card-copy">A little thank-you for making us part of your golden hours.</p>
+            <div class="member-card-invite">
+              <p class="member-card-kicker">GOOD SIPS. LITTLE PERKS.</p>
+              <strong class="member-card-promise">Make every coffee run count.</strong>
+              <p class="member-card-copy">Join free and let your regular order bring a little something back.</p>
+            </div>
+            <div class="member-card-perks" aria-label="Beach Club benefits">
+              <div class="member-card-perk"><strong>${POINTS_PER_HUNDRED} pts</strong><span>for every ₹100 spent</span></div>
+              <div class="member-card-perk"><strong>₹1 each</strong><span>point is worth one rupee</span></div>
+            </div>
             <div class="member-card-join">
-              <span>Join with your mobile number</span>
-              <button class="member-action" type="button" id="${actionId}">Join free ↗</button>
+              <span>Use your mobile number<br>to get started.</span>
+              <button class="member-action" type="button" id="${actionId}">Join the club
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
-          </div>`;
+          </section>`;
       }
 
       return `
-        <div class="member-panel">
+        <section class="member-panel member-panel-member" aria-label="Beach Club rewards">
           <div class="member-card-heading">
-            <span class="member-emblem" aria-hidden="true">✦</span>
-            <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+            <div class="member-card-brandline">
+              <span class="member-emblem" aria-hidden="true">✦</span>
+              <div><span class="member-card-brand">BEACH CLUB</span><strong class="member-card-title">My points</strong></div>
+            </div>
             <button class="member-card-edit" type="button" id="${actionId}">ACCOUNT</button>
           </div>
-          <div class="member-points-row"><strong class="member-points-number">${points}</strong><span class="member-points-label">BEACH POINTS</span></div>
-          <p class="member-card-value">1 point = ₹1 · <strong>${money(points)} in rewards</strong></p>
-          <p class="member-card-earn">Earn ${POINTS_PER_HUNDRED} points per ₹100. Redeem up to 25% of your pre-tax subtotal.</p>
-        </div>`;
+          <div class="member-balance">
+            <div>
+              <span class="member-balance-label">YOUR REWARD BALANCE</span>
+              <div class="member-points-row"><strong class="member-points-number">${points}</strong><span class="member-points-label">BEACH POINTS</span></div>
+            </div>
+            <div class="member-card-value"><span>READY TO REDEEM</span><strong>${money(points)}</strong></div>
+          </div>
+          <p class="member-card-earn">Earn <strong>${POINTS_PER_HUNDRED} points per ₹100</strong>. Each point = ₹1; use points for up to 25% off your pre-tax order.</p>
+        </section>`;
     }
 
     function openCustomization(id) {
