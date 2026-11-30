@@ -162,6 +162,16 @@
     .product-photo { position: relative; height: 151px; overflow: hidden; background: linear-gradient(145deg, #ead7ba, #ba8c58); }
     .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
     .product-card:hover .product-photo img { transform: scale(1.045); }
+    .product-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #352116; }
+    .product-photo video[hidden] { display: none; }
+    .product-film-button { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; min-height: 31px; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(37,24,16,.78); color: #fffaf1; cursor: pointer; font-size: 10px; font-weight: 700; backdrop-filter: blur(6px); }
+    .product-film-button:hover { background: #3e2818; }
+    .product-film-button svg { width: 11px; height: 11px; fill: currentColor; }
+    .product-photo.is-playing .product-film-button { display: none; }
+    .product-film-error { position: absolute; z-index: 2; inset: auto 8px 8px; display: none; padding: 7px 9px; border-radius: 8px; background: rgba(37,24,16,.88); color: #fffaf1; font-size: 10px; }
+    .product-photo.has-film-error .product-film-error { display: block; }
+    .product-photo.has-film-error .product-film-button { display: none; }
+    .product-photo.has-film-error video { display: none; }
     .photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(140deg, #efdfc6, #c49a68); font-size: 54px; }
     .product-tag { position: absolute; top: 11px; left: 11px; padding: 5px 9px; border-radius: 999px; background: rgba(255,251,244,.95); color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
     .product-info { padding: 13px 14px 14px; }
@@ -169,6 +179,8 @@
     .product-description { min-height: 37px; margin: 5px 0 13px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
     .product-flavors { display: flex; align-items: flex-start; gap: 6px; min-height: 31px; margin: -4px 0 12px; color: #806544; font-size: 10px; line-height: 1.45; }
     .product-flavors svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #b38339; }
+    .product-film-credit { margin: -4px 0 10px; color: var(--ink-soft); font-size: 9px; }
+    .product-film-credit a { color: #795b32; text-decoration-color: #c9ab7c; text-underline-offset: 2px; }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .product-price { font-size: 14px; font-weight: 750; }
     .add-button { display: inline-flex; min-width: 77px; min-height: 35px; align-items: center; justify-content: center; gap: 5px; padding: 0 11px; border: 1px solid #d8c49f; border-radius: 999px; background: #faf4e9; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; transition: .18s ease; }
@@ -432,12 +444,12 @@
 
   <script>
     const products = [
-      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🍺', description: 'Our silky signature brew has a mellow coffee character, a buttery-smooth texture and a golden finish.', tastingNotes: 'Toffee · Velvet crema · Gentle sweetness', image: 'photo-1461023058943-07fcbe16d735', moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
-      { id: 'iced-caramel-latte', name: 'Iced Caramel Latte', price: 169, category: 'Cold drinks', tag: 'BESTSELLER', emoji: '🥤', description: 'A chilled espresso favorite with a soft caramel sweetness and an easy, creamy finish.', tastingNotes: 'Caramel · Espresso · Cool and creamy', image: 'photo-1461023058943-07fcbe16d735', moods: ['sweet', 'bold'], serves: ['iced'], pairsWith: 'blueberry-muffin' },
-      { id: 'spanish-latte', name: 'Spanish Latte', price: 189, category: 'Coffee', tag: 'BARISTA PICK', emoji: '🧋', description: 'A velvety espresso and sweet-milk pairing with a rounded, lingering finish.', tastingNotes: 'Sweet milk · Mellow espresso · Silky body', image: 'photo-1570968915860-54d5c301fa9f', moods: ['sweet', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
-      { id: 'cappuccino', name: 'Cappuccino', price: 139, category: 'Coffee', tag: '', emoji: '☕', description: 'A rich espresso at the heart of a balanced cup, finished with a cloud of soft milk foam.', tastingNotes: 'Roasted coffee · Airy foam · Balanced finish', image: 'photo-1572442388796-11668a67e53d', moods: ['bold', 'smooth'], serves: ['warm'], pairsWith: 'blueberry-muffin' },
+      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🍺', description: 'Our silky signature brew has a mellow coffee character, a buttery-smooth texture and a golden finish.', tastingNotes: 'Toffee · Velvet crema · Gentle sweetness', image: 'photo-1461023058943-07fcbe16d735', film: { src: 'https://assets.mixkit.co/videos/41859/41859-720.mp4', poster: 'https://assets.mixkit.co/videos/41859/41859-thumb-720-0.jpg', credit: 'https://mixkit.co/free-stock-video/serving-a-sparkling-cappuccino-in-a-cup-41859/' }, moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'iced-caramel-latte', name: 'Iced Caramel Latte', price: 169, category: 'Cold drinks', tag: 'BESTSELLER', emoji: '🥤', description: 'A chilled espresso favorite with a soft caramel sweetness and an easy, creamy finish.', tastingNotes: 'Caramel · Espresso · Cool and creamy', image: 'photo-1461023058943-07fcbe16d735', film: { src: 'https://assets.mixkit.co/videos/796/796-720.mp4', poster: 'https://assets.mixkit.co/videos/796/796-thumb-720-0.jpg', credit: 'https://mixkit.co/free-stock-video/a-barista-preparing-coffee-with-milk-and-ice-796/' }, moods: ['sweet', 'bold'], serves: ['iced'], pairsWith: 'blueberry-muffin' },
+      { id: 'spanish-latte', name: 'Spanish Latte', price: 189, category: 'Coffee', tag: 'BARISTA PICK', emoji: '🧋', description: 'A velvety espresso and sweet-milk pairing with a rounded, lingering finish.', tastingNotes: 'Sweet milk · Mellow espresso · Silky body', image: 'photo-1570968915860-54d5c301fa9f', film: { src: 'https://assets.mixkit.co/videos/796/796-720.mp4', poster: 'https://assets.mixkit.co/videos/796/796-thumb-720-0.jpg', credit: 'https://mixkit.co/free-stock-video/a-barista-preparing-coffee-with-milk-and-ice-796/' }, moods: ['sweet', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'cappuccino', name: 'Cappuccino', price: 139, category: 'Coffee', tag: '', emoji: '☕', description: 'A rich espresso at the heart of a balanced cup, finished with a cloud of soft milk foam.', tastingNotes: 'Roasted coffee · Airy foam · Balanced finish', image: 'photo-1572442388796-11668a67e53d', film: { src: 'https://assets.mixkit.co/videos/818/818-720.mp4', poster: 'https://assets.mixkit.co/videos/818/818-thumb-720-0.jpg', credit: 'https://mixkit.co/free-stock-video/coffee-in-green-mug-818/' }, moods: ['bold', 'smooth'], serves: ['warm'], pairsWith: 'blueberry-muffin' },
       { id: 'golden-matcha', name: 'Golden Matcha', price: 199, category: 'Signature', tag: 'A LITTLE DIFFERENT', emoji: '🍵', description: 'Bright matcha, carefully whisked to order for a fresh, mellow sip.', tastingNotes: 'Green tea · Soft sweetness · Clean finish', image: 'photo-1515823064-d6e0c04616a7', moods: ['bright', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'blueberry-muffin' },
-      { id: 'cold-brew', name: 'Slow Coast Cold Brew', price: 159, category: 'Cold drinks', tag: '', emoji: '🧊', description: 'Slow-steeped for 16 hours for an unhurried coffee with a crisp, easy finish.', tastingNotes: 'Dark cocoa · Smooth roast · Crisp finish', image: 'photo-1517701604599-bb29b565090c', moods: ['bold', 'bright'], serves: ['iced'], pairsWith: 'chocolate-croissant' },
+      { id: 'cold-brew', name: 'Slow Coast Cold Brew', price: 159, category: 'Cold drinks', tag: '', emoji: '🧊', description: 'Slow-steeped for 16 hours for an unhurried coffee with a crisp, easy finish.', tastingNotes: 'Dark cocoa · Smooth roast · Crisp finish', image: 'photo-1517701604599-bb29b565090c', film: { src: 'https://assets.mixkit.co/videos/796/796-720.mp4', poster: 'https://assets.mixkit.co/videos/796/796-thumb-720-0.jpg', credit: 'https://mixkit.co/free-stock-video/a-barista-preparing-coffee-with-milk-and-ice-796/' }, moods: ['bold', 'bright'], serves: ['iced'], pairsWith: 'chocolate-croissant' },
       { id: 'hot-chocolate', name: 'Dark Hot Chocolate', price: 149, category: 'Coffee', tag: '', emoji: '🍫', description: 'A cozy cocoa cup with a deep chocolate note and a soft, warming finish.', tastingNotes: 'Dark cocoa · Soft sweetness · Comforting warmth', image: 'photo-1542990253-0b8be2c138fe', moods: ['sweet', 'smooth'], serves: ['warm'], pairsWith: 'chocolate-croissant' },
       { id: 'chocolate-croissant', name: 'Chocolate Croissant', price: 129, category: 'Bakery', tag: 'BAKED FRESH', emoji: '🥐', description: 'A golden, flaky pastry with delicate buttery layers and a rich chocolate center.', tastingNotes: 'Buttery layers · Dark chocolate · Flaky finish', image: 'photo-1555507036-ab1f4038808a', moods: ['sweet', 'bold'], serves: ['warm'] },
       { id: 'blueberry-muffin', name: 'Blueberry Muffin', price: 109, category: 'Bakery', tag: '', emoji: '🧁', description: 'A soft-baked morning favorite with juicy blueberries and a gently golden top.', tastingNotes: 'Sweet berries · Soft crumb · Golden top', image: 'photo-1607958996333-41aef7caefaa', moods: ['bright', 'sweet'], serves: ['warm'] }
@@ -553,7 +565,7 @@
           <div class="content-layout">
             <section aria-labelledby="menuTitle">
               <div class="menu-heading">
-                <div><h2 id="menuTitle">Find your favorite</h2><p>Made with care. Best enjoyed by the coast.</p></div>
+                <div><h2 id="menuTitle">Find your favorite</h2><p>Made with care. Best enjoyed by the coast. Tap a film to watch the slow-motion serve.</p></div>
                 <label class="search-wrap">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                   <input class="search-input" id="searchInput" type="search" placeholder="Find a drink..." aria-label="Search the menu" value="${escapeHtml(searchQuery)}">
@@ -597,9 +609,7 @@
       const videos = document.querySelectorAll('.brew-film-media video');
       videos.forEach(video => {
         video.addEventListener('play', () => {
-          videos.forEach(otherVideo => {
-            if (otherVideo !== video) otherVideo.pause();
-          });
+          pauseOtherVideos(video);
           video.closest('.brew-film-media').classList.add('is-playing');
         });
         video.addEventListener('pause', () => {
@@ -611,6 +621,12 @@
         video.addEventListener('error', () => {
           video.closest('.brew-film-media').classList.add('has-error');
         });
+      });
+    }
+
+    function pauseOtherVideos(activeVideo) {
+      document.querySelectorAll('.brew-film-media video, .product-photo video').forEach(video => {
+        if (video !== activeVideo) video.pause();
       });
     }
 
@@ -736,14 +752,25 @@
       document.querySelector('#productGrid').innerHTML = visibleProducts.length ? visibleProducts.map(product => `
         <article class="product-card">
           <div class="product-photo">
-            <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=650&q=80" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+            <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=650&q=80" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.hidden=true;this.parentElement.querySelector('.photo-fallback').hidden=false">
             <span class="photo-fallback" hidden aria-hidden="true">${product.emoji}</span>
+            ${product.film ? `
+              <video controls muted loop playsinline preload="none" poster="${product.film.poster}" aria-label="Representative slow-motion serving film for ${escapeHtml(product.name)}" hidden>
+                <source src="${product.film.src}" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+              <button class="product-film-button" type="button" data-film aria-label="Play a slow-motion serving film for ${escapeHtml(product.name)}">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8c0-.6.7-1 1.2-.7l8 5a1 1 0 0 1 0 1.7l-8 5c-.5.3-1.2-.1-1.2-.7V2.8Z"/></svg>Watch slow-mo
+              </button>
+              <span class="product-film-error" role="status">This film couldn’t load. Please check your connection.</span>
+            ` : ''}
             ${product.tag ? `<span class="product-tag">${escapeHtml(product.tag)}</span>` : ''}
           </div>
           <div class="product-info">
             <h3>${escapeHtml(product.name)}</h3>
             <p class="product-description">${escapeHtml(product.description)}</p>
             <p class="product-flavors"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(product.tastingNotes)}</span></p>
+            ${product.film ? `<p class="product-film-credit">Representative serving footage · <a href="${product.film.credit}" target="_blank" rel="noreferrer">Mixkit ↗</a></p>` : ''}
             <div class="product-bottom"><span class="product-price">From ${money(product.price)}</span>
               <button class="add-button" type="button" data-add="${product.id}" aria-label="Customize and add ${escapeHtml(product.name)}">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add
@@ -751,6 +778,22 @@
             </div>
           </div>
         </article>`).join('') : '<div class="empty-results">No matches just yet. Try another drink or category.</div>';
+      setupProductFilms();
+    }
+
+    function setupProductFilms() {
+      document.querySelectorAll('.product-photo video').forEach(video => {
+        video.addEventListener('play', () => {
+          pauseOtherVideos(video);
+          video.closest('.product-photo').classList.add('is-playing');
+        });
+        video.addEventListener('pause', () => {
+          video.closest('.product-photo').classList.remove('is-playing');
+        });
+        video.addEventListener('error', () => {
+          video.closest('.product-photo').classList.add('has-film-error');
+        });
+      });
     }
 
     function renderCart() {
@@ -988,6 +1031,12 @@
         activeCategory = target.dataset.category;
         document.querySelectorAll('.category-button').forEach(button => button.setAttribute('aria-pressed', String(button === target)));
         renderProducts();
+      } else if (target.dataset.film !== undefined) {
+        const photo = target.closest('.product-photo');
+        const video = photo.querySelector('video');
+        video.hidden = false;
+        video.playbackRate = 0.65;
+        video.play().catch(() => photo.classList.add('has-film-error'));
       } else if (target.dataset.add) openCustomization(target.dataset.add);
       else if (target.dataset.change !== undefined) changeQuantity(Number(target.dataset.change), Number(target.dataset.delta));
       else if (target.id === 'checkoutButton') openCheckout();

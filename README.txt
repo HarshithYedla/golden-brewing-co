@@ -20,11 +20,17 @@ these illustrative notes with confirmed recipes and descriptions before using
 the menu for live ordering. Product photography is loaded from Unsplash; emoji
 fallbacks appear if an image cannot be loaded.
 
-The kiosk includes a short-play video shelf. The Pexels coffee clips stream
-only when a guest presses play, so they do not autoplay or download on page
-load. An internet connection is needed for video playback and remote imagery.
-The coffee videos are credited in the kiosk and used under the Pexels License:
+The menu's featured coffee drinks include click-to-play, slow-motion serving
+films. These representative Mixkit stock clips are played at a reduced speed;
+they are not footage of Golden Brewing Co.'s exact recipes. Video files load
+only when a guest presses play. The separate Pexels coffee-film shelf also
+loads videos on demand. An internet connection is needed for video playback
+and remote imagery. Sources and license information are linked in the kiosk:
+https://mixkit.co/license/#videoFree
 https://www.pexels.com/license/
+
+For a fully branded menu, replace the representative stock clips with
+Golden Brewing Co. footage of each finished drink being served.
 
 This is a front-end prototype, not a live ordering service. Orders are not
 transmitted or saved, and no payment, customer account, SMS verification, or
