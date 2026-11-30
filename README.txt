@@ -17,16 +17,19 @@ balance is 25 points; demo rewards earn 5 points per ₹100 spent and can be
 redeemed up to 25% of the pre-tax subtotal. Checkout displays a demo 5% GST
 line. Each menu item includes a longer description and tasting notes; replace
 these illustrative notes with confirmed recipes and descriptions before using
-the menu for live ordering. Product photography is loaded from Unsplash; emoji
-fallbacks appear if an image cannot be loaded.
+the menu for live ordering. Menu-card previews use each clip's poster image;
+recommendations and other product imagery load from Unsplash, with emoji
+fallbacks if an image cannot be loaded.
 
-The menu's featured coffee drinks include muted, looping slow-motion serving
-films. These representative Mixkit stock clips are played automatically at a
-reduced speed while their menu cards are on screen, then pause off screen to
-save bandwidth. They are not footage of Golden Brewing Co.'s exact recipes.
-The separate Pexels coffee-film shelf remains click-to-play. An internet
-connection is needed for video playback and remote imagery. Sources and
-license information are linked in the kiosk:
+Every menu item has its own muted, looping serving or preparation film, played
+automatically at reduced speed while its card is on screen and paused off
+screen to save bandwidth. The stock clips are illustrative, not footage of
+Golden Brewing Co.'s exact recipes. In particular, the Butterbrew clip shows
+soda being poured as a visual stand-in for the butterbeer-inspired drink.
+Bakery clips show preparation rather than Golden Brewing Co.'s finished
+products. Product labels sit below the media so they do not obscure the clips.
+An internet connection is needed for video playback and remote imagery.
+Sources are linked beside the menu items. License information:
 https://mixkit.co/license/#videoFree
 https://www.pexels.com/license/
 
