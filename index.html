@@ -163,15 +163,8 @@
     .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
     .product-card:hover .product-photo img { transform: scale(1.045); }
     .product-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #352116; }
-    .product-photo video[hidden] { display: none; }
-    .product-film-button { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: inline-flex; min-height: 31px; align-items: center; gap: 6px; padding: 0 10px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; background: rgba(37,24,16,.78); color: #fffaf1; cursor: pointer; font-size: 10px; font-weight: 700; backdrop-filter: blur(6px); }
-    .product-film-button:hover { background: #3e2818; }
-    .product-film-button svg { width: 11px; height: 11px; fill: currentColor; }
-    .product-photo.is-playing .product-film-button { display: none; }
-    .product-film-error { position: absolute; z-index: 2; inset: auto 8px 8px; display: none; padding: 7px 9px; border-radius: 8px; background: rgba(37,24,16,.88); color: #fffaf1; font-size: 10px; }
-    .product-photo.has-film-error .product-film-error { display: block; }
-    .product-photo.has-film-error .product-film-button { display: none; }
-    .product-photo.has-film-error video { display: none; }
+    .product-film-label { position: absolute; z-index: 2; right: 10px; bottom: 10px; padding: 6px 9px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(37,24,16,.72); color: #fffaf1; font-size: 9px; font-weight: 700; letter-spacing: .06em; backdrop-filter: blur(6px); pointer-events: none; }
+    .product-photo.has-film-error::after { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; background: rgba(37,24,16,.55); color: #fffaf1; content: "Film unavailable · please check your connection"; font-size: 11px; text-align: center; }
     .photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(140deg, #efdfc6, #c49a68); font-size: 54px; }
     .product-tag { position: absolute; top: 11px; left: 11px; padding: 5px 9px; border-radius: 999px; background: rgba(255,251,244,.95); color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
     .product-info { padding: 13px 14px 14px; }
@@ -462,6 +455,8 @@
     const POINTS_PER_HUNDRED = 5;
     const MAX_REDEMPTION_RATE = 0.25;
     let activeCategory = 'All';
+    let productFilmObserver;
+    let productFilmVisibilityHandlerAttached = false;
     let searchQuery = '';
     let selectedProduct = null;
     let selectedSize = 'Regular';
@@ -625,7 +620,7 @@
     }
 
     function pauseOtherVideos(activeVideo) {
-      document.querySelectorAll('.brew-film-media video, .product-photo video').forEach(video => {
+      document.querySelectorAll('.brew-film-media video').forEach(video => {
         if (video !== activeVideo) video.pause();
       });
     }
@@ -755,14 +750,11 @@
             <img src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=650&q=80" alt="${escapeHtml(product.name)}" loading="lazy" onerror="this.hidden=true;this.parentElement.querySelector('.photo-fallback').hidden=false">
             <span class="photo-fallback" hidden aria-hidden="true">${product.emoji}</span>
             ${product.film ? `
-              <video controls muted loop playsinline preload="none" poster="${product.film.poster}" aria-label="Representative slow-motion serving film for ${escapeHtml(product.name)}" hidden>
+              <video muted loop playsinline preload="none" poster="${product.film.poster}" aria-label="Representative slow-motion serving film for ${escapeHtml(product.name)}">
                 <source src="${product.film.src}" type="video/mp4">
                 Your browser does not support video playback.
               </video>
-              <button class="product-film-button" type="button" data-film aria-label="Play a slow-motion serving film for ${escapeHtml(product.name)}">
-                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8c0-.6.7-1 1.2-.7l8 5a1 1 0 0 1 0 1.7l-8 5c-.5.3-1.2-.1-1.2-.7V2.8Z"/></svg>Watch slow-mo
-              </button>
-              <span class="product-film-error" role="status">This film couldn’t load. Please check your connection.</span>
+              <span class="product-film-label" aria-hidden="true">SLOW POUR · LOOPING</span>
             ` : ''}
             ${product.tag ? `<span class="product-tag">${escapeHtml(product.tag)}</span>` : ''}
           </div>
@@ -782,17 +774,50 @@
     }
 
     function setupProductFilms() {
-      document.querySelectorAll('.product-photo video').forEach(video => {
-        video.addEventListener('play', () => {
-          pauseOtherVideos(video);
-          video.closest('.product-photo').classList.add('is-playing');
-        });
-        video.addEventListener('pause', () => {
-          video.closest('.product-photo').classList.remove('is-playing');
-        });
+      if (productFilmObserver) productFilmObserver.disconnect();
+      const videos = document.querySelectorAll('.product-photo video');
+      videos.forEach(video => {
+        video.playbackRate = 0.65;
         video.addEventListener('error', () => {
           video.closest('.product-photo').classList.add('has-film-error');
         });
+      });
+      if ('IntersectionObserver' in window) {
+        productFilmObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const video = entry.target;
+            if (entry.isIntersecting) {
+              video.play().catch(() => video.closest('.product-photo').classList.add('has-film-error'));
+            } else {
+              video.pause();
+            }
+          });
+        }, { rootMargin: '80px 0px', threshold: 0.1 });
+        videos.forEach(video => productFilmObserver.observe(video));
+      } else {
+        videos.forEach(video => {
+          video.play().catch(() => video.closest('.product-photo').classList.add('has-film-error'));
+        });
+      }
+      if (!productFilmVisibilityHandlerAttached) {
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState !== 'visible') {
+            document.querySelectorAll('.product-photo video').forEach(video => video.pause());
+            return;
+          }
+          videosInView().forEach(video => {
+            video.playbackRate = 0.65;
+            video.play().catch(() => video.closest('.product-photo').classList.add('has-film-error'));
+          });
+        });
+        productFilmVisibilityHandlerAttached = true;
+      }
+    }
+
+    function videosInView() {
+      return [...document.querySelectorAll('.product-photo video')].filter(video => {
+        const bounds = video.getBoundingClientRect();
+        return bounds.bottom >= -80 && bounds.top <= window.innerHeight + 80;
       });
     }
 
@@ -1031,12 +1056,6 @@
         activeCategory = target.dataset.category;
         document.querySelectorAll('.category-button').forEach(button => button.setAttribute('aria-pressed', String(button === target)));
         renderProducts();
-      } else if (target.dataset.film !== undefined) {
-        const photo = target.closest('.product-photo');
-        const video = photo.querySelector('video');
-        video.hidden = false;
-        video.playbackRate = 0.65;
-        video.play().catch(() => photo.classList.add('has-film-error'));
       } else if (target.dataset.add) openCustomization(target.dataset.add);
       else if (target.dataset.change !== undefined) changeQuantity(Number(target.dataset.change), Number(target.dataset.delta));
       else if (target.id === 'checkoutButton') openCheckout();

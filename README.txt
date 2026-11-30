@@ -20,12 +20,13 @@ these illustrative notes with confirmed recipes and descriptions before using
 the menu for live ordering. Product photography is loaded from Unsplash; emoji
 fallbacks appear if an image cannot be loaded.
 
-The menu's featured coffee drinks include click-to-play, slow-motion serving
-films. These representative Mixkit stock clips are played at a reduced speed;
-they are not footage of Golden Brewing Co.'s exact recipes. Video files load
-only when a guest presses play. The separate Pexels coffee-film shelf also
-loads videos on demand. An internet connection is needed for video playback
-and remote imagery. Sources and license information are linked in the kiosk:
+The menu's featured coffee drinks include muted, looping slow-motion serving
+films. These representative Mixkit stock clips are played automatically at a
+reduced speed while their menu cards are on screen, then pause off screen to
+save bandwidth. They are not footage of Golden Brewing Co.'s exact recipes.
+The separate Pexels coffee-film shelf remains click-to-play. An internet
+connection is needed for video playback and remote imagery. Sources and
+license information are linked in the kiosk:
 https://mixkit.co/license/#videoFree
 https://www.pexels.com/license/
 
