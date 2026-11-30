@@ -110,6 +110,7 @@
     .cart-count { display: grid; min-width: 22px; height: 22px; padding: 0 5px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 12px; }
     .member-button { min-height: 42px; padding: 0 15px; border: 1px solid #e1d3bc; border-radius: 999px; background: transparent; color: var(--green); cursor: pointer; font-size: 13px; font-weight: 650; }
     .member-button:hover { border-color: var(--green); background: #f4ead9; }
+    .member-button-icon { margin-right: 4px; color: var(--gold); }
 
     .page-shell { width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 28px 0 54px; }
     .hero {
@@ -166,6 +167,8 @@
     .product-info { padding: 13px 14px 14px; }
     .product-info h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
     .product-description { min-height: 37px; margin: 5px 0 13px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+    .product-flavors { display: flex; align-items: flex-start; gap: 6px; min-height: 31px; margin: -4px 0 12px; color: #806544; font-size: 10px; line-height: 1.45; }
+    .product-flavors svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #b38339; }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .product-price { font-size: 14px; font-weight: 750; }
     .add-button { display: inline-flex; min-width: 77px; min-height: 35px; align-items: center; justify-content: center; gap: 5px; padding: 0 11px; border: 1px solid #d8c49f; border-radius: 999px; background: #faf4e9; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; transition: .18s ease; }
@@ -202,16 +205,54 @@
     .loyalty-icon { flex: 0 0 auto; font-size: 21px; }
     .loyalty-note strong { display: block; margin-bottom: 2px; font-size: 12px; }
     .loyalty-note span { display: block; color: var(--ink-soft); font-size: 11px; line-height: 1.45; }
-    .member-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 15px 22px 0; padding: 13px; border: 1px solid #e8dece; border-radius: 12px; background: #fcf8f0; }
-    .member-copy { display: flex; min-width: 0; align-items: center; gap: 10px; }
-    .member-copy .loyalty-icon { font-size: 19px; }
-    .member-copy strong { display: block; font-size: 12px; }
-    .member-copy span { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 11px; line-height: 1.4; }
-    .member-action { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #d8c49f; border-radius: 999px; background: var(--paper); color: var(--green); cursor: pointer; font-size: 11px; font-weight: 700; }
-    .member-action:hover { border-color: var(--green); background: var(--mint); }
+    .member-panel { margin: 15px 22px 0; padding: 16px; overflow: hidden; border: 1px solid #70502d; border-radius: 15px; background: radial-gradient(ellipse at 92% 8%, rgba(201,151,63,.2), transparent 42%), linear-gradient(145deg,#211813,#382519 70%,#49321c); color: #fffbf4; box-shadow: 0 9px 22px rgba(37,23,13,.12); }
+    .member-card-heading { display: flex; align-items: center; gap: 10px; }
+    .member-emblem { display: grid; width: 36px; height: 36px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(231,195,127,.56); border-radius: 50%; color: #f0cb80; font-size: 19px; }
+    .member-card-brand { display: block; color: #e6c27f; font-size: 8px; font-weight: 750; letter-spacing: .16em; }
+    .member-card-title { display: block; margin-top: 1px; font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.15; }
+    .member-card-edit { margin-left: auto; padding: 6px 9px; border: 1px solid rgba(231,195,127,.42); border-radius: 999px; background: transparent; color: #f4dfb6; cursor: pointer; font-size: 10px; font-weight: 650; }
+    .member-card-edit:hover { background: rgba(231,195,127,.12); }
+    .member-card-copy { margin: 14px 0 12px; color: #e0d4c3; font-size: 11px; line-height: 1.55; }
+    .member-card-join { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 11px; border-top: 1px solid rgba(231,195,127,.2); }
+    .member-card-join span { color: #e0d4c3; font-size: 10px; }
+    .member-action { flex: 0 0 auto; padding: 8px 11px; border: 1px solid #e2bd73; border-radius: 999px; background: #e2bd73; color: #241a12; cursor: pointer; font-size: 10px; font-weight: 750; }
+    .member-action:hover { border-color: #f0d496; background: #f0d496; }
+    .member-points-row { display: flex; align-items: baseline; gap: 7px; margin: 12px 0 5px; }
+    .member-points-number { color: #f1cf8c; font-family: Georgia, "Times New Roman", serif; font-size: 38px; line-height: 1; }
+    .member-points-label { color: #e9dbc6; font-size: 11px; font-weight: 650; }
+    .member-card-value { margin: 0; color: #e9dbc6; font-size: 10px; }
+    .member-card-value strong { color: #f2d394; font-weight: 700; }
+    .member-card-earn { margin: 10px 0 0; padding-top: 9px; border-top: 1px solid rgba(231,195,127,.2); color: #e0d4c3; font-size: 10px; line-height: 1.5; }
+    .checkout-member-card > .member-panel { margin: 12px 0; }
+    .redeem-control { display: flex; align-items: center; gap: 10px; margin: 12px 0 17px; padding: 11px 12px; border: 1px solid #e6d9c2; border-radius: 11px; background: #f7f0e5; cursor: pointer; }
+    .redeem-control input { width: 17px; height: 17px; flex: 0 0 auto; accent-color: #593820; }
+    .redeem-control strong, .redeem-control small { display: block; }
+    .redeem-control strong { font-size: 12px; }
+    .redeem-control small { margin-top: 2px; color: var(--ink-soft); font-size: 10px; line-height: 1.4; }
 
     .site-footer { display: flex; justify-content: space-between; gap: 14px; width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 20px 0 25px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 11px; }
     .site-footer strong { color: var(--ink); font-weight: 650; }
+
+    .brew-film-section { margin: 34px 0 0; }
+    .brew-film-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .brew-film-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 500; }
+    .brew-film-heading p { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }
+    .video-credit { flex: 0 0 auto; color: var(--ink-soft); font-size: 10px; }
+    .video-credit a { color: #795b32; text-decoration-color: #c9ab7c; text-underline-offset: 3px; }
+    .brew-film-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .brew-film-card { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
+    .brew-film-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #352116; }
+    .brew-film-media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #352116; }
+    .brew-film-hint { position: absolute; right: 10px; bottom: 43px; left: 10px; display: flex; align-items: center; gap: 7px; color: #fffaf1; font-size: 10px; font-weight: 650; text-shadow: 0 1px 5px rgba(0,0,0,.8); pointer-events: none; transition: opacity .2s ease; }
+    .brew-film-hint span:first-child { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: rgba(22,16,11,.45); font-size: 11px; }
+    .brew-film-media.is-playing .brew-film-hint { opacity: 0; }
+    .brew-film-media.has-error .brew-film-hint { display: none; }
+    .brew-film-error { position: absolute; inset: 12px; display: none; align-items: end; padding: 11px; border-radius: 9px; background: linear-gradient(transparent,rgba(33,24,19,.78)); color: #fffbf4; font-size: 11px; pointer-events: none; }
+    .brew-film-media.has-error .brew-film-error { display: flex; }
+    .brew-film-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 13px 12px; }
+    .brew-film-info strong { display: block; font-size: 12px; }
+    .brew-film-info span { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 10px; }
+    .brew-film-info a { flex: 0 0 auto; color: #795b32; font-size: 10px; text-decoration-color: #c9ab7c; text-underline-offset: 3px; }
 
     dialog { width: min(460px, calc(100% - 30px)); max-height: min(88vh, 760px); padding: 0; overflow: auto; border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(31, 19, 11, .3); }
     dialog::backdrop { background: rgba(27, 19, 14, .62); backdrop-filter: blur(3px); }
@@ -257,6 +298,10 @@
     .custom-emoji { display: grid; place-items: center; font-size: 31px; }
     .custom-product strong { display: block; font-size: 15px; }
     .custom-product span { color: var(--ink-soft); font-size: 13px; }
+    .custom-description { margin: -5px 0 12px; color: var(--ink-soft); font-size: 13px; line-height: 1.55; }
+    .custom-tasting { display: flex; flex-direction: column; gap: 3px; margin-bottom: 17px; padding: 11px 12px; border-left: 2px solid var(--gold); border-radius: 0 9px 9px 0; background: #f5eee2; }
+    .custom-tasting span { color: #806544; font-size: 9px; font-weight: 750; letter-spacing: .13em; }
+    .custom-tasting strong { color: var(--ink); font-size: 12px; font-weight: 650; }
     .field-label { display: block; margin: 17px 0 8px; font-size: 13px; font-weight: 700; }
     .choice-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .choice-button { min-height: 47px; padding: 8px 11px; border: 1px solid #e1d7c8; border-radius: 11px; background: var(--paper); cursor: pointer; font-size: 13px; text-align: left; }
@@ -325,6 +370,12 @@
       .cart-items { max-height: 290px; }
       .site-footer { width: calc(100% - 32px); flex-direction: column; gap: 4px; padding-bottom: 82px; }
       .toast { right: 16px; bottom: 82px; left: 16px; text-align: center; }
+      .brew-film-section { margin-top: 28px; }
+      .brew-film-heading { align-items: start; flex-direction: column; gap: 5px; }
+      .brew-film-heading h2 { font-size: 24px; }
+      .brew-film-grid { display: flex; overflow-x: auto; gap: 11px; padding: 2px 2px 9px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+      .brew-film-card { flex: 0 0 min(78vw, 290px); scroll-snap-align: start; }
+      .brew-film-media { aspect-ratio: 16 / 10; }
     }
 
     @media (max-width: 390px) {
@@ -332,7 +383,7 @@
       .brand { gap: 8px; }
       .header-cart { gap: 6px; padding: 0 10px; font-size: 12px; }
       .member-button { padding: 0 7px; font-size: 10px; }
-      .member-button span { display: none; }
+      #memberButtonLabel { display: none; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .product-description { font-size: 10px; }
       .discover-card { flex-direction: column; }
@@ -358,7 +409,7 @@
     </a>
     <div class="header-meta">
       <div class="store-status"><span class="status-dot"></span><span>Available for pickup · <span class="pickup-label">Visakhapatnam</span></span></div>
-      <button class="member-button" type="button" id="memberButton" aria-label="Beach Club sign in">🌊 <span id="memberButtonLabel">Beach Points</span></button>
+      <button class="member-button" type="button" id="memberButton" aria-label="Beach Club sign in"><span class="member-button-icon" aria-hidden="true">✦</span><span id="memberButtonLabel">Beach Points</span></button>
       <button class="header-cart" type="button" id="headerCart" aria-label="View your order">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.2" fill="currentColor"/><circle cx="18" cy="20" r="1.2" fill="currentColor"/></svg>
         <span>My order</span><span class="cart-count" id="headerCount">0</span>
@@ -381,15 +432,15 @@
 
   <script>
     const products = [
-      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🍺', description: 'Our silky signature brew with a golden, creamy finish.', image: 'photo-1461023058943-07fcbe16d735', moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
-      { id: 'iced-caramel-latte', name: 'Iced Caramel Latte', price: 169, category: 'Cold drinks', tag: 'BESTSELLER', emoji: '🥤', description: 'Espresso, cold milk & buttery caramel over ice.', image: 'photo-1461023058943-07fcbe16d735', moods: ['sweet', 'bold'], serves: ['iced'], pairsWith: 'blueberry-muffin' },
-      { id: 'spanish-latte', name: 'Spanish Latte', price: 189, category: 'Coffee', tag: 'BARISTA PICK', emoji: '🧋', description: 'A velvety double shot with a touch of sweet milk.', image: 'photo-1570968915860-54d5c301fa9f', moods: ['sweet', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
-      { id: 'cappuccino', name: 'Cappuccino', price: 139, category: 'Coffee', tag: '', emoji: '☕', description: 'Rich espresso under a cloud of soft milk foam.', image: 'photo-1572442388796-11668a67e53d', moods: ['bold', 'smooth'], serves: ['warm'], pairsWith: 'blueberry-muffin' },
-      { id: 'golden-matcha', name: 'Golden Matcha', price: 199, category: 'Signature', tag: 'A LITTLE DIFFERENT', emoji: '🍵', description: 'Bright ceremonial-style matcha, whisked to order.', image: 'photo-1515823064-d6e0c04616a7', moods: ['bright', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'blueberry-muffin' },
-      { id: 'cold-brew', name: 'Slow Coast Cold Brew', price: 159, category: 'Cold drinks', tag: '', emoji: '🧊', description: 'Slow-steeped for 16 hours. Smooth all the way down.', image: 'photo-1517701604599-bb29b565090c', moods: ['bold', 'bright'], serves: ['iced'], pairsWith: 'chocolate-croissant' },
-      { id: 'hot-chocolate', name: 'Dark Hot Chocolate', price: 149, category: 'Coffee', tag: '', emoji: '🍫', description: 'A cozy cup of real cocoa and steamed milk.', image: 'photo-1542990253-0b8be2c138fe', moods: ['sweet', 'smooth'], serves: ['warm'], pairsWith: 'chocolate-croissant' },
-      { id: 'chocolate-croissant', name: 'Chocolate Croissant', price: 129, category: 'Bakery', tag: 'BAKED FRESH', emoji: '🥐', description: 'Golden, buttery layers with a chocolate center.', image: 'photo-1555507036-ab1f4038808a', moods: ['sweet', 'bold'], serves: ['warm'] },
-      { id: 'blueberry-muffin', name: 'Blueberry Muffin', price: 109, category: 'Bakery', tag: '', emoji: '🧁', description: 'A soft-baked morning favorite, bursting with berries.', image: 'photo-1607958996333-41aef7caefaa', moods: ['bright', 'sweet'], serves: ['warm'] }
+      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🍺', description: 'Our silky signature brew has a mellow coffee character, a buttery-smooth texture and a golden finish.', tastingNotes: 'Toffee · Velvet crema · Gentle sweetness', image: 'photo-1461023058943-07fcbe16d735', moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'iced-caramel-latte', name: 'Iced Caramel Latte', price: 169, category: 'Cold drinks', tag: 'BESTSELLER', emoji: '🥤', description: 'A chilled espresso favorite with a soft caramel sweetness and an easy, creamy finish.', tastingNotes: 'Caramel · Espresso · Cool and creamy', image: 'photo-1461023058943-07fcbe16d735', moods: ['sweet', 'bold'], serves: ['iced'], pairsWith: 'blueberry-muffin' },
+      { id: 'spanish-latte', name: 'Spanish Latte', price: 189, category: 'Coffee', tag: 'BARISTA PICK', emoji: '🧋', description: 'A velvety espresso and sweet-milk pairing with a rounded, lingering finish.', tastingNotes: 'Sweet milk · Mellow espresso · Silky body', image: 'photo-1570968915860-54d5c301fa9f', moods: ['sweet', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'cappuccino', name: 'Cappuccino', price: 139, category: 'Coffee', tag: '', emoji: '☕', description: 'A rich espresso at the heart of a balanced cup, finished with a cloud of soft milk foam.', tastingNotes: 'Roasted coffee · Airy foam · Balanced finish', image: 'photo-1572442388796-11668a67e53d', moods: ['bold', 'smooth'], serves: ['warm'], pairsWith: 'blueberry-muffin' },
+      { id: 'golden-matcha', name: 'Golden Matcha', price: 199, category: 'Signature', tag: 'A LITTLE DIFFERENT', emoji: '🍵', description: 'Bright matcha, carefully whisked to order for a fresh, mellow sip.', tastingNotes: 'Green tea · Soft sweetness · Clean finish', image: 'photo-1515823064-d6e0c04616a7', moods: ['bright', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'blueberry-muffin' },
+      { id: 'cold-brew', name: 'Slow Coast Cold Brew', price: 159, category: 'Cold drinks', tag: '', emoji: '🧊', description: 'Slow-steeped for 16 hours for an unhurried coffee with a crisp, easy finish.', tastingNotes: 'Dark cocoa · Smooth roast · Crisp finish', image: 'photo-1517701604599-bb29b565090c', moods: ['bold', 'bright'], serves: ['iced'], pairsWith: 'chocolate-croissant' },
+      { id: 'hot-chocolate', name: 'Dark Hot Chocolate', price: 149, category: 'Coffee', tag: '', emoji: '🍫', description: 'A cozy cocoa cup with a deep chocolate note and a soft, warming finish.', tastingNotes: 'Dark cocoa · Soft sweetness · Comforting warmth', image: 'photo-1542990253-0b8be2c138fe', moods: ['sweet', 'smooth'], serves: ['warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'chocolate-croissant', name: 'Chocolate Croissant', price: 129, category: 'Bakery', tag: 'BAKED FRESH', emoji: '🥐', description: 'A golden, flaky pastry with delicate buttery layers and a rich chocolate center.', tastingNotes: 'Buttery layers · Dark chocolate · Flaky finish', image: 'photo-1555507036-ab1f4038808a', moods: ['sweet', 'bold'], serves: ['warm'] },
+      { id: 'blueberry-muffin', name: 'Blueberry Muffin', price: 109, category: 'Bakery', tag: '', emoji: '🧁', description: 'A soft-baked morning favorite with juicy blueberries and a gently golden top.', tastingNotes: 'Sweet berries · Soft crumb · Golden top', image: 'photo-1607958996333-41aef7caefaa', moods: ['bright', 'sweet'], serves: ['warm'] }
     ];
 
     const categories = ['All', 'Signature', 'Coffee', 'Cold drinks', 'Bakery'];
@@ -442,6 +493,48 @@
             </div>
           </section>
 
+          <section class="brew-film-section" aria-labelledby="brewFilmTitle">
+            <div class="brew-film-heading">
+              <div><h2 id="brewFilmTitle">A little theatre in every pour.</h2><p>Press play. Take a tiny coffee break while you choose.</p></div>
+                  <span class="video-credit">Independent coffee films via <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">Pexels</a></span>
+            </div>
+            <div class="brew-film-grid">
+              <article class="brew-film-card">
+                <div class="brew-film-media">
+                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/15033362/coffee-15033362.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a slow coffee pour">
+                    <source src="https://videos.pexels.com/video-files/15033362/15033362-sd_360_640_30fps.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                  </video>
+                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> A slow, golden pour</span>
+                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
+                </div>
+                <div class="brew-film-info"><div><strong>The slow pour</strong><span>Take a breath. Good things take time.</span></div><a href="https://www.pexels.com/video/making-coffee-15033362/" target="_blank" rel="noreferrer">Film by IslandHopper X ↗</a></div>
+              </article>
+              <article class="brew-film-card">
+                <div class="brew-film-media">
+                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/6769791/pexels-photo-6769791.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a barista create latte art">
+                    <source src="https://videos.pexels.com/video-files/6769791/6769791-sd_640_360_24fps.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                  </video>
+                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> Watch the little details</span>
+                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
+                </div>
+                <div class="brew-film-info"><div><strong>Made by hand</strong><span>A little craft, in every cup.</span></div><a href="https://www.pexels.com/video/making-latte-art-close-up-6769791/" target="_blank" rel="noreferrer">Film by K ↗</a></div>
+              </article>
+              <article class="brew-film-card">
+                <div class="brew-film-media">
+                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/5556428/pexels-photo-5556428.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a close-up of a coffee brewer">
+                    <source src="https://videos.pexels.com/video-files/5556428/5556428-sd_640_360_24fps.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                  </video>
+                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> Meet your new ritual</span>
+                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
+                </div>
+                <div class="brew-film-info"><div><strong>The brewer at work</strong><span>Little details make a lovely cup.</span></div><a href="https://www.pexels.com/video/close-up-video-of-a-coffee-brewer-5556428/" target="_blank" rel="noreferrer">Film by Phillip Dillow ↗</a></div>
+              </article>
+            </div>
+          </section>
+
           <section class="discover-card" aria-labelledby="discoverTitle">
             <div class="discover-copy">
               <span class="discover-icon" aria-hidden="true">☀️</span>
@@ -491,12 +584,34 @@
                 </button>
               </div>
               <div id="memberPanel"></div>
-              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Good things add up.</strong><span>Earn ${POINTS_PER_HUNDRED} Beach Points for every ₹100 spent. Sign in to collect or redeem.</span></div></div>
+              <div class="loyalty-note"><span class="loyalty-icon" aria-hidden="true">✦</span><div><strong>Good things add up.</strong><span>Earn ${POINTS_PER_HUNDRED} Beach Points for every ₹100 spent. Sign in to collect or redeem.</span></div></div>
             </aside>
           </div>
         </div>`;
       renderProducts();
       renderCart();
+      setupBrewFilms();
+    }
+
+    function setupBrewFilms() {
+      const videos = document.querySelectorAll('.brew-film-media video');
+      videos.forEach(video => {
+        video.addEventListener('play', () => {
+          videos.forEach(otherVideo => {
+            if (otherVideo !== video) otherVideo.pause();
+          });
+          video.closest('.brew-film-media').classList.add('is-playing');
+        });
+        video.addEventListener('pause', () => {
+          video.closest('.brew-film-media').classList.remove('is-playing');
+        });
+        video.addEventListener('ended', () => {
+          video.closest('.brew-film-media').classList.remove('is-playing');
+        });
+        video.addEventListener('error', () => {
+          video.closest('.brew-film-media').classList.add('has-error');
+        });
+      });
     }
 
     function escapeHtml(value) {
@@ -628,6 +743,7 @@
           <div class="product-info">
             <h3>${escapeHtml(product.name)}</h3>
             <p class="product-description">${escapeHtml(product.description)}</p>
+            <p class="product-flavors"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHtml(product.tastingNotes)}</span></p>
             <div class="product-bottom"><span class="product-price">From ${money(product.price)}</span>
               <button class="add-button" type="button" data-add="${product.id}" aria-label="Customize and add ${escapeHtml(product.name)}">
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add
@@ -660,14 +776,35 @@
       document.querySelector('#gstValue').textContent = money(totals.gst);
       document.querySelector('#totalValue').textContent = money(totals.total);
       document.querySelector('#checkoutButton').disabled = count === 0;
-      document.querySelector('#memberPanel').innerHTML = memberPhone ? `
+      document.querySelector('#memberPanel').innerHTML = renderBeachClubCard('memberAction');
+    }
+
+    function renderBeachClubCard(actionId) {
+      if (!memberPhone) {
+        return `
+          <div class="member-panel">
+            <div class="member-card-heading">
+              <span class="member-emblem" aria-hidden="true">✦</span>
+              <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+            </div>
+            <p class="member-card-copy">A little thank-you for making us part of your golden hours.</p>
+            <div class="member-card-join">
+              <span>Join with your mobile number</span>
+              <button class="member-action" type="button" id="${actionId}">Join free ↗</button>
+            </div>
+          </div>`;
+      }
+
+      return `
         <div class="member-panel">
-          <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Beach Club · ${points} points</strong><span>Member · ••••••${escapeHtml(memberPhone.slice(-4))}</span></div></div>
-          <button class="member-action" type="button" id="memberAction">Account</button>
-        </div>` : `
-        <div class="member-panel">
-          <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Beach Club rewards</strong><span>Sign in with your mobile number to earn and redeem.</span></div></div>
-          <button class="member-action" type="button" id="memberAction">Sign in</button>
+          <div class="member-card-heading">
+            <span class="member-emblem" aria-hidden="true">✦</span>
+            <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+            <button class="member-card-edit" type="button" id="${actionId}">ACCOUNT</button>
+          </div>
+          <div class="member-points-row"><strong class="member-points-number">${points}</strong><span class="member-points-label">BEACH POINTS</span></div>
+          <p class="member-card-value">1 point = ₹1 · <strong>${money(points)} in rewards</strong></p>
+          <p class="member-card-earn">Earn ${POINTS_PER_HUNDRED} points per ₹100. Redeem up to 25% of your pre-tax subtotal.</p>
         </div>`;
     }
 
@@ -692,6 +829,8 @@
             <span class="custom-emoji" hidden aria-hidden="true">${product.emoji}</span>
             <div><strong>${escapeHtml(product.name)}</strong><span>Starting at ${money(product.price)}</span></div>
           </div>
+          <p class="custom-description">${escapeHtml(product.description)}</p>
+          <div class="custom-tasting"><span>TASTE NOTES</span><strong>${escapeHtml(product.tastingNotes)}</strong></div>
           ${bakery ? '<p class="field-label">Fresh from the bakery</p>' : `
             <span class="field-label">Choose your size</span>
             <div class="choice-row">
@@ -756,15 +895,12 @@
         <div class="dialog-content">
           <div class="dialog-top"><div><h2 id="checkoutTitle">One last look</h2><p class="dialog-subtitle">Pickup from Golden Brewing Co.</p></div><button class="dialog-close" type="button" data-close="checkout" aria-label="Close checkout">×</button></div>
           <ul class="checkout-items">${cart.map(item => `<li><div>${escapeHtml(item.name)} × ${item.quantity}<br><span>${escapeHtml(item.options)}</span></div><strong>${money(item.price * item.quantity)}</strong></li>`).join('')}</ul>
+          <div class="checkout-member-card">${renderBeachClubCard('checkoutMember')}</div>
           ${memberPhone ? `
-            <label class="field-label" for="redeemCheckbox" style="display:flex;align-items:center;gap:9px">
+            <label class="field-label redeem-control" for="redeemCheckbox">
               <input id="redeemCheckbox" type="checkbox" ${redeem > 0 ? 'checked' : ''} ${maxRedeem() === 0 ? 'disabled' : ''}>
-              Use up to ${maxRedeem()} Beach Points (${money(maxRedeem())}) · ${points} available
-            </label>` : `
-            <div class="member-panel" style="margin:15px 0">
-              <div class="member-copy"><span class="loyalty-icon" aria-hidden="true">🌊</span><div><strong>Earn Beach Points on this order</strong><span>Sign in with your mobile number to collect rewards.</span></div></div>
-              <button class="member-action" type="button" id="checkoutMember">Sign in</button>
-            </div>`}
+              <span><strong>Use Beach Points</strong><small>Up to ${maxRedeem()} points (${money(maxRedeem())}) · ${points} available</small></span>
+            </label>` : ''}
           <p class="summary-line"><span>Subtotal</span><strong>${money(totals.subtotal)}</strong></p>
           ${totals.discount ? `<p class="summary-line"><span>Beach Points discount</span><span>−${money(totals.discount)}</span></p><p class="summary-line"><span>Taxable amount</span><span>${money(totals.taxableSubtotal)}</span></p>` : ''}
           <p class="summary-line"><span>GST (5%)</span><span>${money(totals.gst)}</span></p>
@@ -831,7 +967,10 @@
         renderCheckout(name);
       }
       showToast(`Beach Club ready · ${points} points`);
-      document.querySelector('#newOrder').focus();
+      const focusTarget = checkoutDialog.open
+        ? document.querySelector('#redeemCheckbox') || document.querySelector('#nameInput')
+        : document.querySelector('#memberButton');
+      focusTarget?.focus();
     }
 
     function showToast(message) {
@@ -912,6 +1051,7 @@
       const target = event.target.closest('button');
       if (!target) return;
       if (target.dataset.close) checkoutDialog.close();
+      else if (target.id === 'checkoutMember') openMemberDialog();
       else if (target.id === 'placeOrder') placeOrder();
       else if (target.id === 'newOrder') {
         checkoutDialog.close();

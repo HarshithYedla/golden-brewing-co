@@ -15,8 +15,16 @@ Golden Hour Finder, add a suggested drink-and-bakery pairing in one tap, and
 complete a simulated pickup checkout. The sample member
 balance is 25 points; demo rewards earn 5 points per ₹100 spent and can be
 redeemed up to 25% of the pre-tax subtotal. Checkout displays a demo 5% GST
-line. Product photography is loaded from Unsplash; emoji fallbacks appear if
-an image cannot be loaded.
+line. Each menu item includes a longer description and tasting notes; replace
+these illustrative notes with confirmed recipes and descriptions before using
+the menu for live ordering. Product photography is loaded from Unsplash; emoji
+fallbacks appear if an image cannot be loaded.
+
+The kiosk includes a short-play video shelf. The Pexels coffee clips stream
+only when a guest presses play, so they do not autoplay or download on page
+load. An internet connection is needed for video playback and remote imagery.
+The coffee videos are credited in the kiosk and used under the Pexels License:
+https://www.pexels.com/license/
 
 This is a front-end prototype, not a live ordering service. Orders are not
 transmitted or saved, and no payment, customer account, SMS verification, or
