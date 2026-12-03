@@ -1,9 +1,10 @@
 Ala Teera ordering preview
 
-The Ala Teera kiosk features an interactive, full-width drink showcase inspired
-by the supplied Reel: swipe through drinks, see each flavour shift the colour
-story, choose a size and milk, then add it to the order. The surrounding palette
-blends strawberry pink, espresso, and drink-specific tones.
+The Ala Teera kiosk features an immersive, full-width drink showcase inspired
+by the supplied screen recording: drink stories on the left, a continuously
+looping serving film in the center, quick customization on the right, and a
+swipeable drink selector along the sandy shoreline. Its visual world pairs
+ocean blues, sea-glass turquoise, warm sand, and sunlit gold.
 
 Run locally:
 1. Open Terminal and change to this folder.
@@ -24,10 +25,11 @@ the menu for live ordering. Menu-card previews use each clip's poster image;
 recommendations and other product imagery load from Unsplash, with emoji
 fallbacks if an image cannot be loaded.
 
-Every menu item has its own muted, looping serving or preparation film, played
-automatically at reduced speed while its card is on screen and paused off
-screen to save bandwidth. The stock clips are illustrative, not footage of
-the café's exact recipes. In particular, the Butterbrew clip shows
+Every menu item has its own muted, looping serving or preparation film. The
+featured drink's film plays automatically as the selected item changes. Menu
+card films play automatically at reduced speed while each card is on screen,
+then pause off screen to save bandwidth. The stock clips are illustrative, not
+footage of the café's exact recipes. In particular, the Butterbrew clip shows
 soda being poured as a visual stand-in for the butterbeer-inspired drink.
 Bakery clips show preparation rather than Ala Teera's finished
 products. Product labels sit below the media so they do not obscure the clips.
