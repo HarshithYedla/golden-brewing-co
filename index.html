@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5eee2">
-  <meta name="description" content="Order your Golden Brewing Co. coffee-shop favorites in a few easy taps.">
-  <title>Order ahead · Golden Brewing Co.</title>
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="Order Ala Teera café favorites in a few easy taps.">
+  <title>Order ahead · Ala Teera</title>
   <link rel="preconnect" href="https://images.unsplash.com">
   <style>
     :root {
       color-scheme: light;
-      --ink: #211813;
-      --ink-soft: #74675b;
-      --green: #593820;
-      --green-dark: #352116;
-      --mint: #f1e5d1;
-      --cream: #f5eee2;
-      --paper: #fffbf4;
-      --gold: #c9973f;
-      --line: #e8ded0;
-      --shadow: 0 16px 42px rgba(45, 28, 16, .12);
+      --ink: #2b1721;
+      --ink-soft: #806b77;
+      --green: #a52f60;
+      --green-dark: #792044;
+      --mint: #f8dce7;
+      --cream: #fff3f7;
+      --paper: #fffbfd;
+      --gold: #d29a55;
+      --line: #efdae3;
+      --shadow: 0 16px 42px rgba(71, 27, 49, .12);
     }
 
     * { box-sizing: border-box; }
@@ -35,21 +35,21 @@
     button, input, select { font: inherit; }
     button { color: inherit; }
     button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid #c9973f;
+      outline: 3px solid #c84276;
       outline-offset: 3px;
     }
 
     .announcement {
       min-height: 34px;
       padding: 7px 20px;
-      background: var(--ink);
-      color: #f5eee2;
+      background: #29171f;
+      color: #fff4f8;
       text-align: center;
       font-size: 12px;
       letter-spacing: .035em;
     }
 
-    .announcement strong { color: #e7c37f; font-weight: 650; }
+    .announcement strong { color: #ffb7d0; font-weight: 650; }
 
     .site-header {
       position: sticky;
@@ -60,8 +60,8 @@
       justify-content: space-between;
       min-height: 78px;
       padding: 12px max(28px, calc((100vw - 1440px) / 2));
-      border-bottom: 1px solid rgba(45, 28, 16, .1);
-      background: rgba(255, 251, 244, .96);
+      border-bottom: 1px solid rgba(117, 32, 68, .1);
+      background: rgba(255, 251, 253, .96);
       backdrop-filter: blur(14px);
     }
 
@@ -79,8 +79,8 @@
       height: 43px;
       place-items: center;
       border-radius: 50%;
-      background: var(--green);
-      color: #fffbf4;
+      background: linear-gradient(145deg, #bd4775, #81244d);
+      color: #fff7fa;
     }
 
     .brand-mark svg { width: 24px; height: 24px; }
@@ -108,38 +108,65 @@
 
     .header-cart:hover, .primary-button:hover { background: var(--green-dark); transform: translateY(-1px); }
     .cart-count { display: grid; min-width: 22px; height: 22px; padding: 0 5px; place-items: center; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 12px; }
-    .member-button { min-height: 42px; padding: 0 15px; border: 1px solid #e1d3bc; border-radius: 999px; background: transparent; color: var(--green); cursor: pointer; font-size: 13px; font-weight: 650; }
-    .member-button:hover { border-color: var(--green); background: #f4ead9; }
+    .member-button { min-height: 42px; padding: 0 15px; border: 1px solid #e9c5d4; border-radius: 999px; background: transparent; color: var(--green); cursor: pointer; font-size: 13px; font-weight: 650; }
+    .member-button:hover { border-color: var(--green); background: #fff0f5; }
     .member-button-icon { margin-right: 4px; color: var(--gold); }
 
     .page-shell { width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 28px 0 54px; }
-    .hero {
-      position: relative;
-      display: flex;
-      min-height: 230px;
-      align-items: center;
-      overflow: hidden;
-      padding: 34px 52px;
-      border-radius: 23px;
-      background:
-        linear-gradient(90deg, rgba(35, 22, 14, .95) 0%, rgba(35, 22, 14, .84) 42%, rgba(35, 22, 14, .16) 100%),
-        url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85") center 48% / cover,
-        #392518;
-      color: #fffbf4;
-    }
-
-    .hero-content { max-width: 520px; }
-    .eyebrow { margin: 0 0 9px; color: #eed29b; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .hero h1 { max-width: 480px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -.025em; line-height: 1.08; }
-    .hero p:last-child { margin: 12px 0 0; color: rgba(255, 251, 244, .83); font-size: 15px; }
-    .discover-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 16px; padding: 18px 22px; border: 1px solid #e4d3b5; border-radius: 17px; background: linear-gradient(110deg, #f4e8d1 0%, #fffbf4 75%); }
+    .hero { --hero-start: #ffdce8; --hero-mid: #f8a9c5; --hero-end: #ed78a0; position: relative; display: grid; min-height: 455px; grid-template-columns: minmax(0,.82fr) minmax(250px,1.05fr) minmax(215px,.72fr); align-items: center; gap: 20px; overflow: hidden; padding: 32px 38px; border: 1px solid rgba(164,57,99,.18); border-radius: 30px; background: radial-gradient(circle at 68% 20%,rgba(255,255,255,.65),transparent 22%), radial-gradient(circle at 90% 82%,rgba(255,255,255,.5),transparent 23%), linear-gradient(118deg,var(--hero-start) 0%,var(--hero-mid) 53%,var(--hero-end) 100%); color: #3a1728; isolation: isolate; }
+    .hero::before, .hero::after { position: absolute; z-index: -1; border: 1px solid rgba(255,255,255,.52); border-radius: 50%; content: ""; pointer-events: none; }
+    .hero::before { top: -155px; right: 24%; width: 420px; height: 420px; box-shadow: 0 0 0 22px rgba(255,255,255,.13),0 0 0 52px rgba(255,255,255,.09); }
+    .hero::after { right: 3%; bottom: -180px; width: 350px; height: 350px; box-shadow: 0 0 0 18px rgba(255,255,255,.12); }
+    .hero-content { position: relative; z-index: 1; max-width: 510px; }
+    .eyebrow { margin: 0 0 12px; color: #8d3159; font-size: 10px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    .hero h1 { max-width: 510px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(39px, 5vw, 66px); font-weight: 500; letter-spacing: -.045em; line-height: .98; }
+    .hero-description { max-width: 420px; margin: 13px 0 0; color: #66384d; font-size: 14px; line-height: 1.55; }
+    .hero-product-tag { margin: 0 0 4px; color: #98395f; font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+    .hero-tasting { display: flex; flex-wrap: wrap; gap: 7px; margin: 16px 0 21px; }
+    .hero-tasting span { padding: 6px 10px; border: 1px solid rgba(133,45,83,.19); border-radius: 999px; background: rgba(255,255,255,.4); color: #69314b; font-size: 10px; font-weight: 650; }
+    .hero-order-row { display: flex; align-items: center; gap: 15px; }
+    .hero-price { color: #542038; font-family: Georgia, "Times New Roman", serif; font-size: 27px; }
+    .hero-order-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; padding: 0 20px; border: 0; border-radius: 999px; background: #321622; color: white; box-shadow: 0 7px 18px rgba(80,24,52,.2); cursor: pointer; font-size: 12px; font-weight: 750; transition: transform .18s ease,background .18s ease; }
+    .hero-order-button:hover { background: #642342; transform: translateY(-2px); }
+    .hero-order-button svg { width: 16px; height: 16px; }
+    .hero-showcase { position: relative; display: grid; min-width: 0; min-height: 340px; place-items: center; cursor: grab; touch-action: pan-y; }
+    .hero-showcase:active { cursor: grabbing; }
+    .hero-image-halo { position: absolute; width: min(31vw,330px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.76); border-radius: 50%; background: rgba(255,255,255,.22); box-shadow: 0 0 0 17px rgba(255,255,255,.12),0 24px 70px rgba(103,31,63,.12); }
+    .hero-image-frame { position: relative; z-index: 1; display: grid; width: min(100%,385px); height: 305px; place-items: center; overflow: hidden; border: 9px solid rgba(255,255,255,.62); border-radius: 44% 56% 48% 52% / 49% 44% 56% 51%; background: rgba(255,255,255,.3); box-shadow: 0 24px 48px rgba(103,31,63,.2); transform: rotate(2deg); transition: transform .35s ease; }
+    .hero-image-frame img { width: 100%; height: 100%; object-fit: cover; transform: rotate(-2deg) scale(1.04); transition: opacity .2s ease,transform .4s ease; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+    .hero-image-frame.is-changing img { opacity: .35; transform: rotate(-5deg) scale(.96); }
+    .hero-fruit { position: absolute; z-index: 2; display: grid; width: 54px; height: 54px; place-items: center; border: 1px solid rgba(255,255,255,.68); border-radius: 50%; background: rgba(255,255,255,.69); box-shadow: 0 12px 24px rgba(103,31,63,.12); font-size: 27px; }
+    .hero-fruit-one { top: 16%; right: 5%; animation: fruit-float 4s ease-in-out infinite; }
+    .hero-fruit-two { bottom: 12%; left: 7%; animation: fruit-float 4.7s ease-in-out -1s infinite; }
+    @keyframes fruit-float { 50% { transform: translateY(-9px) rotate(7deg); } }
+    .hero-carousel-controls { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .hero-step { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid rgba(102,40,67,.2); border-radius: 50%; background: rgba(255,255,255,.58); color: #55203b; cursor: pointer; font-size: 14px; transition: .18s ease; }
+    .hero-step:hover { background: white; transform: scale(1.07); }
+    .hero-swipe-note { color: #69314b; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
+    .hero-dots { display: flex; align-items: center; gap: 6px; margin: 0 3px; }
+    .hero-dot { display: grid; width: 27px; height: 27px; flex: 0 0 auto; padding: 0; place-items: center; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: var(--swatch); box-shadow: 0 3px 8px rgba(90,35,59,.1); cursor: pointer; font-size: 13px; transition: transform .2s ease,box-shadow .2s ease; }
+    .hero-dot:hover { transform: translateY(-2px); }
+    .hero-dot[aria-current="true"] { border: 2px solid #fff; box-shadow: 0 0 0 2px #6c2948,0 5px 12px rgba(90,35,59,.22); transform: translateY(-4px) scale(1.08); }
+    .hero-build-panel { position: relative; z-index: 1; padding: 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 19px; background: rgba(255,251,253,.76); box-shadow: 0 14px 34px rgba(103,31,63,.1); backdrop-filter: blur(12px); }
+    .hero-build-title { margin: 0 0 15px; color: #863454; font-size: 9px; font-weight: 850; letter-spacing: .16em; }
+    .hero-option-group { margin: 0 0 14px; padding: 0; border: 0; }
+    .hero-option-label { display: block; margin-bottom: 7px; color: #806b77; font-size: 9px; font-weight: 750; letter-spacing: .12em; }
+    .hero-option-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .hero-option { min-height: 31px; padding: 0 9px; border: 1px solid #edd6e0; border-radius: 999px; background: #fffafd; color: #624453; cursor: pointer; font-size: 9px; font-weight: 650; }
+    .hero-option[aria-pressed="true"] { border-color: #9c315c; background: #9c315c; color: white; }
+    .hero-build-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 4px 0 12px; padding-top: 12px; border-top: 1px solid #efdce4; color: #806b77; font-size: 10px; }
+    .hero-build-total strong { color: #361826; font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
+    .hero-build-button { display: inline-flex; width: 100%; min-height: 42px; align-items: center; justify-content: center; gap: 7px; border: 0; border-radius: 999px; background: #351825; color: white; cursor: pointer; font-size: 11px; font-weight: 750; transition: background .18s ease,transform .18s ease; }
+    .hero-build-button:hover { background: #702544; transform: translateY(-1px); }
+    .hero-build-button svg { width: 14px; height: 14px; }
+    .discover-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 16px; padding: 18px 22px; border: 1px solid #efcfdd; border-radius: 17px; background: linear-gradient(110deg,#fde4ed 0%,#fffbfd 75%); }
     .discover-copy { display: flex; align-items: center; gap: 15px; }
-    .discover-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: #ead7b4; font-size: 23px; }
-    .discover-kicker { margin: 0 0 2px; color: #8c692f; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+    .discover-icon { display: grid; width: 46px; height: 46px; flex: 0 0 auto; place-items: center; border-radius: 14px; background: #f7d8e4; font-size: 23px; }
+    .discover-kicker { margin: 0 0 2px; color: #9c3d65; font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
     .discover-copy h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; font-weight: 500; }
     .discover-copy p:last-child { margin: 3px 0 0; color: var(--ink-soft); font-size: 12px; }
-    .discover-button { display: inline-flex; min-height: 43px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 1px solid #d5bd8d; border-radius: 999px; background: #fffbf4; color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 700; transition: .18s ease; }
-    .discover-button:hover { border-color: var(--gold); background: #f1e2c4; transform: translateY(-1px); }
+    .discover-button { display: inline-flex; min-height: 43px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; padding: 0 17px; border: 1px solid #e6bed0; border-radius: 999px; background: #fffbfd; color: var(--ink); cursor: pointer; font-size: 13px; font-weight: 700; transition: .18s ease; }
+    .discover-button:hover { border-color: var(--green); background: #fff0f5; transform: translateY(-1px); }
     .discover-button svg { width: 16px; height: 16px; }
 
     .content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 348px; align-items: start; gap: 34px; margin-top: 35px; }
@@ -150,22 +177,22 @@
 
     .search-wrap { position: relative; flex: 0 0 230px; }
     .search-wrap svg { position: absolute; top: 13px; left: 13px; width: 18px; height: 18px; color: #837363; pointer-events: none; }
-    .search-input { width: 100%; height: 44px; padding: 0 13px 0 40px; border: 1px solid #e1d8ca; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; }
+    .search-input { width: 100%; height: 44px; padding: 0 13px 0 40px; border: 1px solid #edd6e0; border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 13px; }
     .categories { display: flex; gap: 9px; overflow-x: auto; margin: 0 0 21px; padding: 3px 1px 5px; scrollbar-width: thin; }
-    .category-button { flex: 0 0 auto; min-height: 38px; padding: 0 17px; border: 1px solid #e1d8ca; border-radius: 999px; background: transparent; color: #655448; cursor: pointer; font-size: 13px; font-weight: 600; transition: .18s ease; }
+    .category-button { flex: 0 0 auto; min-height: 38px; padding: 0 17px; border: 1px solid #ead4de; border-radius: 999px; background: transparent; color: #65505b; cursor: pointer; font-size: 13px; font-weight: 600; transition: .18s ease; }
     .category-button:hover { border-color: var(--green); color: var(--green); }
-    .category-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fffbf4; }
+    .category-button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: #fff7fa; }
 
     .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
     .product-card { overflow: hidden; border: 1px solid #eae8df; border-radius: 16px; background: var(--paper); transition: transform .18s ease, box-shadow .18s ease; }
-    .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(31, 54, 41, .09); }
+    .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(103, 37, 68, .11); }
     .product-photo { position: relative; height: 151px; overflow: hidden; background: linear-gradient(145deg, #ead7ba, #ba8c58); }
     .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
     .product-card:hover .product-photo img { transform: scale(1.045); }
     .product-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #352116; }
     .product-photo.has-film-error video { display: none; }
     .photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; background: linear-gradient(140deg, #efdfc6, #c49a68); font-size: 54px; }
-    .product-tag { display: inline-flex; width: fit-content; margin: 0 0 7px; padding: 5px 8px; border: 1px solid #e7d5b4; border-radius: 999px; background: #f8f0e2; color: #75562c; font-size: 9px; font-weight: 750; letter-spacing: .06em; }
+    .product-tag { display: inline-flex; width: fit-content; margin: 0 0 7px; padding: 5px 8px; border: 1px solid #efd0dd; border-radius: 999px; background: #fff1f6; color: #8d3159; font-size: 9px; font-weight: 750; letter-spacing: .06em; }
     .product-info { padding: 13px 14px 14px; }
     .product-film-status { margin: -4px 0 8px; color: #8a4c30; font-size: 10px; line-height: 1.4; }
     .product-info h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
@@ -173,10 +200,10 @@
     .product-flavors { display: flex; align-items: flex-start; gap: 6px; min-height: 31px; margin: -4px 0 12px; color: #806544; font-size: 10px; line-height: 1.45; }
     .product-flavors svg { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #b38339; }
     .product-film-credit { margin: -4px 0 10px; color: var(--ink-soft); font-size: 9px; }
-    .product-film-credit a { color: #795b32; text-decoration-color: #c9ab7c; text-underline-offset: 2px; }
+    .product-film-credit a { color: #8e3b62; text-decoration-color: #d7a4ba; text-underline-offset: 2px; }
     .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .product-price { font-size: 14px; font-weight: 750; }
-    .add-button { display: inline-flex; min-width: 77px; min-height: 35px; align-items: center; justify-content: center; gap: 5px; padding: 0 11px; border: 1px solid #d8c49f; border-radius: 999px; background: #faf4e9; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; transition: .18s ease; }
+    .add-button { display: inline-flex; min-width: 77px; min-height: 35px; align-items: center; justify-content: center; gap: 5px; padding: 0 11px; border: 1px solid #ebc8d7; border-radius: 999px; background: #fff4f8; color: var(--green); cursor: pointer; font-size: 12px; font-weight: 700; transition: .18s ease; }
     .add-button:hover { border-color: var(--green); background: var(--green); color: #fffbf4; }
     .add-button svg { width: 15px; height: 15px; }
     .empty-results { grid-column: 1 / -1; padding: 45px 20px; border: 1px dashed #d5c4a8; border-radius: 16px; color: var(--ink-soft); text-align: center; }
@@ -261,27 +288,6 @@
     .site-footer { display: flex; justify-content: space-between; gap: 14px; width: min(1376px, calc(100% - 64px)); margin: 0 auto; padding: 20px 0 25px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 11px; }
     .site-footer strong { color: var(--ink); font-weight: 650; }
 
-    .brew-film-section { margin: 34px 0 0; }
-    .brew-film-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
-    .brew-film-heading h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 500; }
-    .brew-film-heading p { margin: 4px 0 0; color: var(--ink-soft); font-size: 12px; }
-    .video-credit { flex: 0 0 auto; color: var(--ink-soft); font-size: 10px; }
-    .video-credit a { color: #795b32; text-decoration-color: #c9ab7c; text-underline-offset: 3px; }
-    .brew-film-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-    .brew-film-card { overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: var(--paper); }
-    .brew-film-media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #352116; }
-    .brew-film-media video { display: block; width: 100%; height: 100%; object-fit: cover; background: #352116; }
-    .brew-film-hint { position: absolute; right: 10px; bottom: 43px; left: 10px; display: flex; align-items: center; gap: 7px; color: #fffaf1; font-size: 10px; font-weight: 650; text-shadow: 0 1px 5px rgba(0,0,0,.8); pointer-events: none; transition: opacity .2s ease; }
-    .brew-film-hint span:first-child { display: grid; width: 29px; height: 29px; place-items: center; border: 1px solid rgba(255,255,255,.82); border-radius: 50%; background: rgba(22,16,11,.45); font-size: 11px; }
-    .brew-film-media.is-playing .brew-film-hint { opacity: 0; }
-    .brew-film-media.has-error .brew-film-hint { display: none; }
-    .brew-film-error { position: absolute; inset: 12px; display: none; align-items: end; padding: 11px; border-radius: 9px; background: linear-gradient(transparent,rgba(33,24,19,.78)); color: #fffbf4; font-size: 11px; pointer-events: none; }
-    .brew-film-media.has-error .brew-film-error { display: flex; }
-    .brew-film-info { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 13px 12px; }
-    .brew-film-info strong { display: block; font-size: 12px; }
-    .brew-film-info span { display: block; margin-top: 2px; color: var(--ink-soft); font-size: 10px; }
-    .brew-film-info a { flex: 0 0 auto; color: #795b32; font-size: 10px; text-decoration-color: #c9ab7c; text-underline-offset: 3px; }
-
     dialog { width: min(460px, calc(100% - 30px)); max-height: min(88vh, 760px); padding: 0; overflow: auto; border: 0; border-radius: 20px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(31, 19, 11, .3); }
     dialog::backdrop { background: rgba(27, 19, 14, .62); backdrop-filter: blur(3px); }
     .dialog-content { padding: 25px; }
@@ -352,8 +358,26 @@
     @media (max-width: 1060px) {
       .content-layout { grid-template-columns: minmax(0, 1fr) 315px; gap: 21px; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .site-header { padding-right: 24px; padding-left: 24px; }
+      .site-header { gap: 14px; padding-right: 24px; padding-left: 24px; }
+      .brand-name { font-size: 16px; }
+      .brand-caption { font-size: 8px; letter-spacing: .12em; }
+      .header-meta { gap: 11px; }
+      .member-button { padding: 0 10px; font-size: 12px; }
+      .header-cart { padding: 0 12px; }
+      .store-status { font-size: 11px; }
       .page-shell, .site-footer { width: calc(100% - 48px); }
+      .hero { min-height: 420px; grid-template-columns: minmax(0,.86fr) minmax(220px,1fr) 215px; gap: 14px; padding: 28px 25px; }
+      .hero-showcase { min-height: 300px; }
+      .hero-image-frame { height: 265px; }
+    }
+
+    @media (max-width: 900px) {
+      .store-status { display: none; }
+      .hero { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+      .hero-build-panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(145px,.8fr); align-items: center; gap: 10px; }
+      .hero-build-title { margin: 0; }
+      .hero-option-group { margin: 0; }
+      .hero-build-total { margin: 0; padding: 0; border: 0; }
     }
 
     @media (max-width: 760px) {
@@ -367,9 +391,24 @@
       .member-button { min-height: 38px; padding: 0 9px; font-size: 11px; }
       .header-cart { min-height: 40px; padding: 0 12px; font-size: 13px; }
       .page-shell { width: calc(100% - 32px); padding: 17px 0 35px; }
-      .hero { min-height: 195px; padding: 28px 24px; border-radius: 17px; background-position: center, 60% center, center; }
-      .hero h1 { max-width: 340px; font-size: 36px; }
-      .hero p:last-child { max-width: 280px; font-size: 13px; }
+      .hero { min-height: 0; grid-template-columns: 1fr; gap: 0; padding: 26px 20px 20px; border-radius: 23px; }
+      .hero h1 { max-width: 100%; font-size: clamp(38px, 12vw, 56px); }
+      .hero-description { max-width: 100%; font-size: 12px; }
+      .hero-tasting { margin: 12px 0 16px; }
+      .hero-showcase { min-height: 275px; margin-top: 13px; }
+      .hero-image-halo { width: min(65vw,270px); }
+      .hero-image-frame { width: min(92%,390px); height: 245px; }
+      .hero-fruit-one { top: 8%; right: 4%; }
+      .hero-fruit-two { bottom: 10%; left: 3%; }
+      .hero-carousel-controls { bottom: 0; }
+      .hero-build-panel { display: block; grid-column: auto; margin-top: 18px; padding: 15px; }
+      .hero-build-title { margin-bottom: 12px; }
+      .hero-option-group { margin-bottom: 12px; }
+      .hero-build-total { margin: 0 0 11px; padding-top: 10px; border-top: 1px solid #efdce4; }
+      .hero-swipe-note { display: none; }
+      .hero-step { width: 24px; height: 24px; font-size: 12px; }
+      .hero-dot { width: 20px; height: 20px; font-size: 10px; }
+      .hero-dots { gap: 3px; }
       .discover-card { align-items: flex-start; gap: 13px; padding: 15px; }
       .discover-copy { gap: 10px; }
       .discover-icon { width: 39px; height: 39px; border-radius: 12px; font-size: 19px; }
@@ -398,12 +437,6 @@
       .cart-items { max-height: 290px; }
       .site-footer { width: calc(100% - 32px); flex-direction: column; gap: 4px; padding-bottom: 82px; }
       .toast { right: 16px; bottom: 82px; left: 16px; text-align: center; }
-      .brew-film-section { margin-top: 28px; }
-      .brew-film-heading { align-items: start; flex-direction: column; gap: 5px; }
-      .brew-film-heading h2 { font-size: 24px; }
-      .brew-film-grid { display: flex; overflow-x: auto; gap: 11px; padding: 2px 2px 9px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-      .brew-film-card { flex: 0 0 min(78vw, 290px); scroll-snap-align: start; }
-      .brew-film-media { aspect-ratio: 16 / 10; }
     }
 
     @media (max-width: 390px) {
@@ -414,6 +447,9 @@
       .member-button-icon { width: 19px; height: 19px; margin-right: 0; }
       .member-button-icon svg { width: 19px; height: 19px; }
       #memberButtonLabel { display: none; }
+      .brand-caption { display: none; }
+      .header-meta { gap: 5px; }
+      .header-cart { gap: 4px; padding: 0 6px; font-size: 11px; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .product-description { font-size: 10px; }
       .discover-card { flex-direction: column; }
@@ -431,11 +467,11 @@
 <body>
   <div class="announcement"><strong>GOOD THINGS ARE BREWING.</strong> &nbsp; Order your favorites, freshly made.</div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Golden Brewing Co. home">
+    <a class="brand" href="#" aria-label="Ala Teera home">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 20c0-5.8 2.8-10.1 8-13-1.1 6.7-3.8 11.1-8 13Zm0 0c-.5-4.8-3.3-8-8-9 1.1 5.2 3.8 8.2 8 9Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20v-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </span>
-      <span><span class="brand-name">Golden Brewing Co.</span><span class="brand-caption">VISAKHAPATNAM · INDIA</span></span>
+      <span><span class="brand-name">Ala Teera</span><span class="brand-caption">VISAKHAPATNAM · INDIA</span></span>
     </a>
     <div class="header-meta">
       <div class="store-status"><span class="status-dot"></span><span>Available for pickup · <span class="pickup-label">Visakhapatnam</span></span></div>
@@ -450,7 +486,7 @@
   <main id="app"></main>
 
   <footer class="site-footer">
-    <span><strong>Golden Brewing Co.</strong> · Good coffee, good company, golden days.</span>
+    <span><strong>Ala Teera</strong> · A little sunshine in every sip.</span>
     <span>Ordering preview · No payment or order is sent to a café.</span>
   </footer>
 
@@ -462,7 +498,7 @@
 
   <script>
     const products = [
-      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🥤', description: 'A velvety, butterbeer-inspired butterscotch cream soda with a golden fizz and a soft, creamy crown.', tastingNotes: 'Butterscotch · Vanilla cream · Golden fizz', image: 'photo-1461023058943-07fcbe16d735', film: { src: 'https://assets.mixkit.co/videos/5096/5096-720.mp4', poster: 'https://assets.mixkit.co/videos/5096/5096-thumb-360-0.jpg', credit: 'https://mixkit.co/free-stock-video/filling-a-glass-with-soda-from-a-bottle-5096/' }, moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
+      { id: 'golden-butterbrew', name: 'Golden Butterbrew', price: 179, category: 'Signature', tag: 'HOUSE FAVORITE', emoji: '🥤', milkChoices: false, description: 'A velvety, butterbeer-inspired butterscotch cream soda with a golden fizz and a soft, creamy crown.', tastingNotes: 'Butterscotch · Vanilla cream · Golden fizz', image: 'photo-1461023058943-07fcbe16d735', film: { src: 'https://assets.mixkit.co/videos/5096/5096-720.mp4', poster: 'https://assets.mixkit.co/videos/5096/5096-thumb-360-0.jpg', credit: 'https://mixkit.co/free-stock-video/filling-a-glass-with-soda-from-a-bottle-5096/' }, moods: ['smooth', 'bright'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
       { id: 'iced-caramel-latte', name: 'Iced Caramel Latte', price: 169, category: 'Cold drinks', tag: 'BESTSELLER', emoji: '🥤', description: 'A chilled espresso favorite with a soft caramel sweetness and an easy, creamy finish.', tastingNotes: 'Caramel · Espresso · Cool and creamy', image: 'photo-1461023058943-07fcbe16d735', film: { src: 'https://assets.mixkit.co/videos/796/796-720.mp4', poster: 'https://assets.mixkit.co/videos/796/796-thumb-360-0.jpg', credit: 'https://mixkit.co/free-stock-video/a-barista-preparing-coffee-with-milk-and-ice-796/' }, moods: ['sweet', 'bold'], serves: ['iced'], pairsWith: 'blueberry-muffin' },
       { id: 'spanish-latte', name: 'Spanish Latte', price: 189, category: 'Coffee', tag: 'BARISTA PICK', emoji: '🧋', description: 'A velvety espresso and sweet-milk pairing with a rounded, lingering finish.', tastingNotes: 'Sweet milk · Mellow espresso · Silky body', image: 'photo-1570968915860-54d5c301fa9f', film: { src: 'https://assets.mixkit.co/videos/4993/4993-720.mp4', poster: 'https://assets.mixkit.co/videos/4993/4993-thumb-360-0.jpg', credit: 'https://mixkit.co/free-stock-video/milk-being-poured-into-a-coffee-cup-4993/' }, moods: ['sweet', 'smooth'], serves: ['iced', 'warm'], pairsWith: 'chocolate-croissant' },
       { id: 'cappuccino', name: 'Cappuccino', price: 139, category: 'Coffee', tag: '', emoji: '☕', description: 'A rich espresso at the heart of a balanced cup, finished with a cloud of soft milk foam.', tastingNotes: 'Roasted coffee · Airy foam · Balanced finish', image: 'photo-1572442388796-11668a67e53d', film: { src: 'https://assets.mixkit.co/videos/41859/41859-720.mp4', poster: 'https://assets.mixkit.co/videos/41859/41859-thumb-360-0.jpg', credit: 'https://mixkit.co/free-stock-video/serving-a-sparkling-cappuccino-in-a-cup-41859/' }, moods: ['bold', 'smooth'], serves: ['warm'], pairsWith: 'blueberry-muffin' },
@@ -487,6 +523,9 @@
     let productFilmObserver;
     let productFilmVisibilityHandlerAttached = false;
     let searchQuery = '';
+    let featuredProductIndex = 1;
+    let featuredSize = 'Regular';
+    let featuredMilk = 'Dairy';
     let selectedProduct = null;
     let selectedSize = 'Regular';
     let selectedMilk = 'Dairy';
@@ -509,6 +548,15 @@
     const subtotal = () => cart.reduce((total, item) => total + item.price * item.quantity, 0);
     const itemCount = () => cart.reduce((total, item) => total + item.quantity, 0);
     const isBakery = product => product.category === 'Bakery';
+    const hasMilkChoices = product => !isBakery(product) && product.milkChoices !== false;
+    const productPrice = (product, size = 'Regular', milk = 'Dairy') => product.price
+      + (!isBakery(product) && size === 'Large' ? 40 : 0)
+      + (hasMilkChoices(product) && ['Oat', 'Almond'].includes(milk) ? 30 : 0);
+    const cartOptions = (product, size = 'Regular', milk = 'Dairy') => isBakery(product)
+      ? 'Bakery'
+      : hasMilkChoices(product) ? `${size} · ${milk} milk` : `${size} · signature soda`;
+    const featuredProducts = products.filter(product => !isBakery(product));
+    const featuredProduct = () => featuredProducts[featuredProductIndex];
     const maxRedeem = () => memberPhone ? Math.min(points, Math.floor(subtotal() * MAX_REDEMPTION_RATE)) : 0;
 
     function calculateTotals(discount = 0) {
@@ -521,63 +569,61 @@
     function render() {
       app.innerHTML = `
         <div class="page-shell">
-          <section class="hero" aria-label="Welcome to Golden Brewing Co.">
-            <div class="hero-content">
-              <p class="eyebrow">YOUR LITTLE COASTAL COFFEE STOP</p>
-              <h1>A little sunshine<br>in every sip.</h1>
-              <p>Find your new favorite, made fresh and ready for pickup.</p>
+          <section class="hero" id="featuredHero" aria-label="Featured drinks">
+            <div class="hero-content" aria-live="polite">
+              <p class="eyebrow">SWIPE RIGHT. UNLOCK A NEW FLAVOUR.</p>
+              <p class="hero-product-tag" id="featuredCategory"></p>
+              <h1 id="featuredTitle"></h1>
+              <p class="hero-description" id="featuredDescription"></p>
+              <div class="hero-tasting" id="featuredTasting"></div>
+              <div class="hero-order-row">
+                <strong class="hero-price" id="featuredPrice"></strong>
+              </div>
             </div>
-          </section>
-
-          <section class="brew-film-section" aria-labelledby="brewFilmTitle">
-            <div class="brew-film-heading">
-              <div><h2 id="brewFilmTitle">A little theatre in every pour.</h2><p>Press play. Take a tiny coffee break while you choose.</p></div>
-                  <span class="video-credit">Independent coffee films via <a href="https://www.pexels.com/license/" target="_blank" rel="noreferrer">Pexels</a></span>
+            <div class="hero-showcase" id="heroShowcase" aria-label="Swipe to explore featured drinks">
+              <div class="hero-image-halo" aria-hidden="true"></div>
+              <div class="hero-image-frame"><img id="featuredImage" src="" alt=""></div>
+              <span class="hero-fruit hero-fruit-one" aria-hidden="true">🍓</span>
+              <span class="hero-fruit hero-fruit-two" id="hero-fruit-two" aria-hidden="true">✦</span>
+              <div class="hero-carousel-controls">
+                <button class="hero-step" type="button" data-feature="previous" aria-label="Previous featured item">←</button>
+                <span class="hero-swipe-note" aria-hidden="true">SWIPE TO EXPLORE</span>
+                <div class="hero-dots" id="featuredDots" aria-label="Choose a featured menu item"></div>
+                <button class="hero-step" type="button" data-feature="next" aria-label="Next featured item">→</button>
+              </div>
             </div>
-            <div class="brew-film-grid">
-              <article class="brew-film-card">
-                <div class="brew-film-media">
-                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/15033362/coffee-15033362.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a slow coffee pour">
-                    <source src="https://videos.pexels.com/video-files/15033362/15033362-sd_360_640_30fps.mp4" type="video/mp4">
-                    Your browser does not support video playback.
-                  </video>
-                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> A slow, golden pour</span>
-                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
+            <aside class="hero-build-panel" aria-label="Quick drink customization">
+              <h2 class="hero-build-title">BUILD YOUR SIP</h2>
+              <div class="hero-option-group" role="group" aria-label="Choose drink size">
+                <span class="hero-option-label">SIZE</span>
+                <div class="hero-option-row">
+                  <button class="hero-option" type="button" data-feature-size="Regular" aria-pressed="true">Regular</button>
+                  <button class="hero-option" type="button" data-feature-size="Large" aria-pressed="false">Large +₹40</button>
                 </div>
-                <div class="brew-film-info"><div><strong>The slow pour</strong><span>Take a breath. Good things take time.</span></div><a href="https://www.pexels.com/video/making-coffee-15033362/" target="_blank" rel="noreferrer">Film by IslandHopper X ↗</a></div>
-              </article>
-              <article class="brew-film-card">
-                <div class="brew-film-media">
-                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/6769791/pexels-photo-6769791.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a barista create latte art">
-                    <source src="https://videos.pexels.com/video-files/6769791/6769791-sd_640_360_24fps.mp4" type="video/mp4">
-                    Your browser does not support video playback.
-                  </video>
-                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> Watch the little details</span>
-                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
+              </div>
+              <div class="hero-option-group" id="featuredMilkOptions" role="group" aria-label="Choose milk">
+                <span class="hero-option-label">MILK</span>
+                <div class="hero-option-row">
+                  <button class="hero-option" type="button" data-feature-milk="Dairy" aria-pressed="true">Dairy</button>
+                  <button class="hero-option" type="button" data-feature-milk="Oat" aria-pressed="false">Oat +₹30</button>
+                  <button class="hero-option" type="button" data-feature-milk="Almond" aria-pressed="false">Almond +₹30</button>
                 </div>
-                <div class="brew-film-info"><div><strong>Made by hand</strong><span>A little craft, in every cup.</span></div><a href="https://www.pexels.com/video/making-latte-art-close-up-6769791/" target="_blank" rel="noreferrer">Film by K ↗</a></div>
-              </article>
-              <article class="brew-film-card">
-                <div class="brew-film-media">
-                  <video controls muted loop playsinline preload="none" poster="https://images.pexels.com/videos/5556428/pexels-photo-5556428.jpeg?h=480&w=720&fit=crop&dpr=1" aria-label="Watch a close-up of a coffee brewer">
-                    <source src="https://videos.pexels.com/video-files/5556428/5556428-sd_640_360_24fps.mp4" type="video/mp4">
-                    Your browser does not support video playback.
-                  </video>
-                  <span class="brew-film-hint"><span aria-hidden="true">▶</span> Meet your new ritual</span>
-                  <span class="brew-film-error">This film couldn’t load. Check your connection or keep browsing the menu.</span>
-                </div>
-                <div class="brew-film-info"><div><strong>The brewer at work</strong><span>Little details make a lovely cup.</span></div><a href="https://www.pexels.com/video/close-up-video-of-a-coffee-brewer-5556428/" target="_blank" rel="noreferrer">Film by Phillip Dillow ↗</a></div>
-              </article>
-            </div>
+              </div>
+              <div class="hero-build-total"><span>Your drink</span><strong id="featuredQuickPrice"></strong></div>
+              <button class="hero-build-button" type="button" id="featuredOrder">
+                Customize &amp; add
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </aside>
           </section>
 
           <section class="discover-card" aria-labelledby="discoverTitle">
             <div class="discover-copy">
-              <span class="discover-icon" aria-hidden="true">☀️</span>
+              <span class="discover-icon" aria-hidden="true">🍓</span>
               <div>
-                <p class="discover-kicker">THE GOLDEN HOUR FINDER</p>
+                <p class="discover-kicker">THE ALA TEERA FLAVOUR FINDER</p>
                 <h2 id="discoverTitle">Not sure what to sip?</h2>
-                <p>Tell us your mood. We’ll find your kind of golden.</p>
+                <p>Tell us your mood. We’ll find your kind of lovely.</p>
               </div>
             </div>
             <button class="discover-button" type="button" id="openFinder">
@@ -589,7 +635,7 @@
           <div class="content-layout">
             <section aria-labelledby="menuTitle">
               <div class="menu-heading">
-                <div><h2 id="menuTitle">Find your favorite</h2><p>Made with care. Best enjoyed by the coast. Tap a film to watch the slow-motion serve.</p></div>
+                <div><h2 id="menuTitle">The Ala Teera menu</h2><p>Little rituals, made fresh. Find the flavour that feels like you.</p></div>
                 <label class="search-wrap">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
                   <input class="search-input" id="searchInput" type="search" placeholder="Find a drink..." aria-label="Search the menu" value="${escapeHtml(searchQuery)}">
@@ -606,7 +652,7 @@
                 <div class="cart-heading"><h2 id="cartTitle" tabindex="-1">Your order</h2><span class="cart-count" id="panelCount">0</span></div>
                 <div class="order-type">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10h16l-1.4 10H5.4L4 10Zm3 0V7a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>
-                  Pickup · Golden Brewing Co.
+                  Pickup · Ala Teera
                 </div>
               </div>
               <div class="cart-items" id="cartItems"></div>
@@ -626,32 +672,54 @@
         </div>`;
       renderProducts();
       renderCart();
-      setupBrewFilms();
+      renderFeatured();
     }
 
-    function setupBrewFilms() {
-      const videos = document.querySelectorAll('.brew-film-media video');
-      videos.forEach(video => {
-        video.addEventListener('play', () => {
-          pauseOtherVideos(video);
-          video.closest('.brew-film-media').classList.add('is-playing');
-        });
-        video.addEventListener('pause', () => {
-          video.closest('.brew-film-media').classList.remove('is-playing');
-        });
-        video.addEventListener('ended', () => {
-          video.closest('.brew-film-media').classList.remove('is-playing');
-        });
-        video.addEventListener('error', () => {
-          video.closest('.brew-film-media').classList.add('has-error');
-        });
-      });
+    function renderFeatured() {
+      const product = featuredProduct();
+      const tones = {
+        'golden-butterbrew': ['#ffebc9', '#efc394', '#d99965'],
+        'iced-caramel-latte': ['#ffdce8', '#f8a9c5', '#ed78a0'],
+        'spanish-latte': ['#fde4d9', '#eca895', '#cf7d6a'],
+        cappuccino: ['#f0e2d3', '#cda988', '#987153'],
+        'golden-matcha': ['#eef3d8', '#c7d7a4', '#91b384'],
+        'cold-brew': ['#e2eef0', '#afcfd1', '#729eaa'],
+        'hot-chocolate': ['#efdfd2', '#c99b7d', '#91634d']
+      };
+      const [start, middle, end] = tones[product.id];
+      const hero = document.querySelector('#featuredHero');
+      hero.style.setProperty('--hero-start', start);
+      hero.style.setProperty('--hero-mid', middle);
+      hero.style.setProperty('--hero-end', end);
+      const image = document.querySelector('#featuredImage');
+      const frame = image.closest('.hero-image-frame');
+      frame.classList.add('is-changing');
+      image.src = product.film?.poster || `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=1000&q=85`;
+      image.alt = `Representative ${product.name} serving film`;
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = `https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=1000&q=85`;
+      };
+      document.querySelector('#featuredCategory').textContent = product.tag || product.category.toUpperCase();
+      document.querySelector('#featuredTitle').textContent = product.name;
+      document.querySelector('#featuredDescription').textContent = product.description;
+      document.querySelector('#featuredTasting').innerHTML = product.tastingNotes.split(' · ').slice(0, 3).map(note => `<span>${escapeHtml(note)}</span>`).join('');
+      document.querySelector('#featuredPrice').textContent = `From ${money(product.price)}`;
+      document.querySelector('#featuredQuickPrice').textContent = money(productPrice(product, featuredSize, featuredMilk));
+      document.querySelector('#featuredOrder').dataset.featuredOrder = product.id;
+      document.querySelector('#featuredMilkOptions').hidden = !hasMilkChoices(product);
+      document.querySelectorAll('[data-feature-size]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.featureSize === featuredSize)));
+      document.querySelectorAll('[data-feature-milk]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.featureMilk === featuredMilk)));
+      document.querySelector('#hero-fruit-two').textContent = product.emoji;
+      document.querySelector('#featuredDots').innerHTML = featuredProducts.map((item, index) => `<button class="hero-dot" type="button" data-feature="${index}" aria-label="Feature ${escapeHtml(item.name)}" aria-current="${index === featuredProductIndex}" style="--swatch:${['#dd7693','#ddb37b','#c4c89e','#bea4cd','#e99876','#c9a16d','#98b6ad'][index % 7]}">${item.emoji}</button>`).join('');
+      window.setTimeout(() => frame.classList.remove('is-changing'), 180);
     }
 
-    function pauseOtherVideos(activeVideo) {
-      document.querySelectorAll('.brew-film-media video').forEach(video => {
-        if (video !== activeVideo) video.pause();
-      });
+    function changeFeaturedProduct(index) {
+      featuredProductIndex = (index + featuredProducts.length) % featuredProducts.length;
+      featuredSize = 'Regular';
+      featuredMilk = 'Dairy';
+      renderFeatured();
     }
 
     function escapeHtml(value) {
@@ -891,7 +959,7 @@
             <div class="member-card-heading">
               <div class="member-card-brandline">
                 <span class="member-emblem">${beachClubMark()}</span>
-                <div><span class="member-card-brand">GOLDEN BREWING CO.</span><strong class="member-card-title">The Beach Club</strong></div>
+                <div><span class="member-card-brand">ALA TEERA</span><strong class="member-card-title">The Beach Club</strong></div>
               </div>
             </div>
             <div class="member-card-invite">
@@ -932,11 +1000,11 @@
         </section>`;
     }
 
-    function openCustomization(id) {
+    function openCustomization(id, size = 'Regular', milk = 'Dairy') {
       selectedProduct = products.find(product => product.id === id);
       if (!selectedProduct) return;
-      selectedSize = 'Regular';
-      selectedMilk = 'Dairy';
+      selectedSize = size;
+      selectedMilk = milk;
       renderCustomization();
       customDialog.showModal();
     }
@@ -944,7 +1012,8 @@
     function renderCustomization() {
       const product = selectedProduct;
       const bakery = isBakery(product);
-      const price = product.price + (!bakery && selectedSize === 'Large' ? 40 : 0) + (!bakery && ['Oat', 'Almond'].includes(selectedMilk) ? 30 : 0);
+      const supportsMilk = hasMilkChoices(product);
+      const price = productPrice(product, selectedSize, selectedMilk);
       customDialog.innerHTML = `
         <div class="dialog-content">
           <div class="dialog-top"><div><h2 id="customTitle">Make it yours</h2><p class="dialog-subtitle">A few little details, then it's on its way.</p></div><button class="dialog-close" type="button" data-close="custom" aria-label="Close customization">×</button></div>
@@ -961,10 +1030,10 @@
               <button class="choice-button" type="button" data-size="Regular" aria-pressed="${selectedSize === 'Regular'}">Regular<span>Included</span></button>
               <button class="choice-button" type="button" data-size="Large" aria-pressed="${selectedSize === 'Large'}">Large<span>+ ₹40</span></button>
             </div>
-            <label class="field-label" for="milkSelect">Milk choice</label>
+            ${supportsMilk ? `<label class="field-label" for="milkSelect">Milk choice</label>
             <select class="milk-select" id="milkSelect">
               ${['Dairy', 'Oat', 'Almond', 'No milk'].map(milk => `<option value="${milk}" ${milk === selectedMilk ? 'selected' : ''}>${milk}${['Oat', 'Almond'].includes(milk) ? ' · + ₹30' : ''}</option>`).join('')}
-            </select>`}
+            </select>` : ''}`}
           <div class="dialog-total"><span>Your drink</span><span>${money(price)}</span></div>
           <button class="primary-button" type="button" id="addToOrder">Add to your order · ${money(price)}</button>
         </div>`;
@@ -972,9 +1041,8 @@
 
     function addToCart() {
       const product = selectedProduct;
-      const bakery = isBakery(product);
-      const options = bakery ? 'Bakery' : `${selectedSize} · ${selectedMilk} milk`;
-      const price = product.price + (!bakery && selectedSize === 'Large' ? 40 : 0) + (!bakery && ['Oat', 'Almond'].includes(selectedMilk) ? 30 : 0);
+      const options = cartOptions(product, selectedSize, selectedMilk);
+      const price = productPrice(product, selectedSize, selectedMilk);
       addCartProduct(product, options, price);
       customDialog.close();
       renderCart();
@@ -991,8 +1059,8 @@
       const product = finderRecommendation;
       const pairing = products.find(item => item.id === product.pairsWith);
       if (!pairing) return;
-      addCartProduct(product, 'Regular · Dairy milk', product.price);
-      addCartProduct(pairing, 'Bakery', pairing.price);
+      addCartProduct(product, cartOptions(product), productPrice(product));
+      addCartProduct(pairing, cartOptions(pairing), productPrice(pairing));
       finderDialog.close();
       renderCart();
       showToast(`${product.name} + ${pairing.name} added to your order`);
@@ -1017,7 +1085,7 @@
       const totals = calculateTotals(redeem);
       checkoutDialog.innerHTML = `
         <div class="dialog-content">
-          <div class="dialog-top"><div><h2 id="checkoutTitle">One last look</h2><p class="dialog-subtitle">Pickup from Golden Brewing Co.</p></div><button class="dialog-close" type="button" data-close="checkout" aria-label="Close checkout">×</button></div>
+          <div class="dialog-top"><div><h2 id="checkoutTitle">One last look</h2><p class="dialog-subtitle">Pickup from Ala Teera.</p></div><button class="dialog-close" type="button" data-close="checkout" aria-label="Close checkout">×</button></div>
           <ul class="checkout-items">${cart.map(item => `<li><div>${escapeHtml(item.name)} × ${item.quantity}<br><span>${escapeHtml(item.options)}</span></div><strong>${money(item.price * item.quantity)}</strong></li>`).join('')}</ul>
           <div class="checkout-member-card">${renderBeachClubCard('checkoutMember')}</div>
           ${memberPhone ? `
@@ -1105,10 +1173,38 @@
       toastTimer = setTimeout(() => toast.classList.remove('visible'), 2400);
     }
 
+    let featureSwipeStart = null;
+    app.addEventListener('pointerdown', event => {
+      if (!event.target.closest('#heroShowcase') || event.target.closest('button')) return;
+      featureSwipeStart = { x: event.clientX, y: event.clientY };
+    });
+
+    app.addEventListener('pointerup', event => {
+      if (!featureSwipeStart) return;
+      const deltaX = event.clientX - featureSwipeStart.x;
+      const deltaY = event.clientY - featureSwipeStart.y;
+      featureSwipeStart = null;
+      if (Math.abs(deltaX) < 52 || Math.abs(deltaX) < Math.abs(deltaY)) return;
+      changeFeaturedProduct(featuredProductIndex + (deltaX < 0 ? 1 : -1));
+    });
+
+    app.addEventListener('pointercancel', () => { featureSwipeStart = null; });
+
     app.addEventListener('click', event => {
       const target = event.target.closest('button');
       if (!target) return;
-      if (target.dataset.category) {
+      if (target.dataset.feature !== undefined) {
+        if (target.dataset.feature === 'previous') changeFeaturedProduct(featuredProductIndex - 1);
+        else if (target.dataset.feature === 'next') changeFeaturedProduct(featuredProductIndex + 1);
+        else changeFeaturedProduct(Number(target.dataset.feature));
+      } else if (target.dataset.featureSize) {
+        featuredSize = target.dataset.featureSize;
+        renderFeatured();
+      } else if (target.dataset.featureMilk) {
+        featuredMilk = target.dataset.featureMilk;
+        renderFeatured();
+      } else if (target.dataset.featuredOrder) openCustomization(target.dataset.featuredOrder, featuredSize, featuredMilk);
+      else if (target.dataset.category) {
         activeCategory = target.dataset.category;
         document.querySelectorAll('.category-button').forEach(button => button.setAttribute('aria-pressed', String(button === target)));
         renderProducts();

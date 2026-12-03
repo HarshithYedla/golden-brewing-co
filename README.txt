@@ -1,6 +1,9 @@
-Golden Brewing Co. ordering preview
+Ala Teera ordering preview
 
-The kiosk uses a warm gold, espresso-brown, and near-black visual theme.
+The Ala Teera kiosk features an interactive, full-width drink showcase inspired
+by the supplied Reel: swipe through drinks, see each flavour shift the colour
+story, choose a size and milk, then add it to the order. The surrounding palette
+blends strawberry pink, espresso, and drink-specific tones.
 
 Run locally:
 1. Open Terminal and change to this folder.
@@ -11,9 +14,9 @@ Run locally:
 The menu can be searched and filtered. Guests can customize drinks, add or
 remove items in their cart, sign in with a demo mobile number, earn or redeem
 Beach Points, get a mood-and-temperature-based drink recommendation from the
-Golden Hour Finder, add a suggested drink-and-bakery pairing in one tap, and
-complete a simulated pickup checkout. The sample member
-balance is 25 points; demo rewards earn 5 points per ₹100 spent and can be
+Ala Teera Flavour Finder, add a suggested drink-and-bakery pairing in one tap,
+and complete a simulated pickup checkout. The sample member balance is 25
+points; demo rewards earn 5 points per ₹100 spent and can be
 redeemed up to 25% of the pre-tax subtotal. Checkout displays a demo 5% GST
 line. Each menu item includes a longer description and tasting notes; replace
 these illustrative notes with confirmed recipes and descriptions before using
@@ -24,9 +27,9 @@ fallbacks if an image cannot be loaded.
 Every menu item has its own muted, looping serving or preparation film, played
 automatically at reduced speed while its card is on screen and paused off
 screen to save bandwidth. The stock clips are illustrative, not footage of
-Golden Brewing Co.'s exact recipes. In particular, the Butterbrew clip shows
+the café's exact recipes. In particular, the Butterbrew clip shows
 soda being poured as a visual stand-in for the butterbeer-inspired drink.
-Bakery clips show preparation rather than Golden Brewing Co.'s finished
+Bakery clips show preparation rather than Ala Teera's finished
 products. Product labels sit below the media so they do not obscure the clips.
 An internet connection is needed for video playback and remote imagery.
 Sources are linked beside the menu items. License information:
@@ -34,7 +37,7 @@ https://mixkit.co/license/#videoFree
 https://www.pexels.com/license/
 
 For a fully branded menu, replace the representative stock clips with
-Golden Brewing Co. footage of each finished drink being served.
+Ala Teera footage of each finished drink being served.
 
 This is a front-end prototype, not a live ordering service. Orders are not
 transmitted or saved, and no payment, customer account, SMS verification, or
